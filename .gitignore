@@ -1,0 +1,11 @@
+runs/
+out/
+pdk/
+.env
+*.log
+*.vcd
+*.spef
+*.sdf
+*.enc.dat/
+xcelium.d/
+__pycache__/
