@@ -1,0 +1,13 @@
+xrun -q -sv -define NO_REF -timescale 1ns/1ps tb/tb_cmac.sv out/cmac_top.syn.v -v /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/verilog/slow_vdd1v0_basicCells.v +tclk=5.20 +seed=1
+	Top level design units:
+		tb_cmac
+xcelium> source /vast/projects/radway/cad-tools/cadence/installs/XCELIUM2403/tools/xcelium/files/xmsimrc
+xcelium> run
+------------------------------------------------------------
+tb_cmac: 400 stripes, 3342 output beats expected, 3342 from DUT, 54090 nonzero MACs
+tb_cmac: DUT latency 9..9 cycles, input window 4651 cycles (18..4668)
+tb_cmac: PASS
+------------------------------------------------------------
+Simulation complete via $finish(1) at time 24323 NS + 0
+./tb/tb_cmac.sv:365   $finish;
+xcelium> exit

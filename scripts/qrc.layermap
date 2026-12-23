@@ -1,0 +1,25 @@
+# GPDK045 layer map for Quantus: LEF/DEF layer name, then QRC tech file layer.
+# Used by Innovus (setExtractRCMode -lefTechFileMap) and the official sign-off.
+extraction_setup -technology_layer_map \
+    Poly poly_conn \
+    Metal1 metal1_conn \
+    Via1 Via1 \
+    Metal2 metal2_conn \
+    Via2 Via2 \
+    Metal3 metal3_conn \
+    Via3 Via3 \
+    Metal4 metal4_conn \
+    Via4 Via4 \
+    Metal5 metal5_conn \
+    Via5 Via5 \
+    Metal6 metal6_conn \
+    Via6 Via6 \
+    Metal7 metal7_conn \
+    Via7 Via7 \
+    Metal8 metal8_conn \
+    Via8 Via8 \
+    Metal9 metal9_conn \
+    Via9 Via9 \
+    Metal10 metal10_conn \
+    Metal11 metal11_conn \
+    Via10 via10_cap

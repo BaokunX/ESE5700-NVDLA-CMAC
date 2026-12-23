@@ -30,4 +30,4 @@ Slow corner, 0.9 V, 125 °C. Power uses the RTL activity workload.
 
 The critical path runs from `u_core_u_active_dat_actv_data_reg0_reg[60]/CK` to `u_core_u_mac_3_sum_out_d0_d1_reg[18]/D`. The reported path has no setup margin. Physical sign-off uses routed core area and post-layout power.
 
-LEC and zero-delay gate simulation were reported complete. Their verdicts require the run logs.
+LEC: Equivalent. GLS0: PASS, 3342/3342 beats, 9 cycles.

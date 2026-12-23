@@ -1,0 +1,1710 @@
+lec -XL -nogui -dofile out/lec.do
+                          CONFORMAL (R)
+                   Version 24.10-p100 (30-May-2024) (64 bit executable)
+   Copyright (c) Cadence Design Systems, Inc., 1997-2024. All Rights Reserved
+
+
+This program is proprietary and confidential information belonging to
+Cadence Design Systems, Inc., and may be used and disclosed only as authorized
+in a license agreement controlling such use and disclosure.
+
+// Warning: This version is 937 days old. You can download the latest version from http://downloads.cadence.com.
+
+// Check out Conformal_Ultra 24.1 license
+// Check out Conformal_Asic 24.1 license
+// Command: tclmode
+// Command: set_screen_display -noprogress
+0
+// Command: set_dofile_abort exit
+0
+// Command: set lec_version [regsub {(-)[A-Za-z]} $env(LEC_VERSION) ""]
+24.10100
+// Command: set lec_version_required "19.10100"
+19.10100
+// Command: if {$lec_version < $lec_version_required} {
+//              puts "// Error: Support for RTL names flow was added in LEC version 19.10-p100."
+//              puts "          A more recent version must be used."
+//              error ""
+//          }
+// Command: set wlec_analyze_dp_flowgraph true
+true
+// Command: set share_dp_analysis         false
+false
+// Command: if {$wlec_analyze_dp_flowgraph} {
+//              set DATAPATH_SOLVER_OPTION "-flowgraph"
+//          } elseif {$share_dp_analysis} {
+//              set DATAPATH_SOLVER_OPTION "-share"
+//          } else {
+//              set DATAPATH_SOLVER_OPTION ""
+//          }
+-flowgraph
+// Command: proc is_pass {} {
+//              redirect -variable compare_result {report_verification}
+//              foreach i [split $compare_result "\n"] {
+//                  if {[regexp {Compare Results:\s+PASS} $i]} {
+//                      return true
+//                  }
+//              }
+//              return false
+//          }
+// Command: tcl_set_command_name_echo on
+// Command: set logfile out/reports/lec.log ;# user can modify this name for succeeding runs
+out/reports/lec.log
+// Command: set_log_file $logfile -replace
+0
+// Command: usage -auto -elapse
+CPU time     : 0.07    seconds
+Elapse time  : 1       seconds
+Memory usage : 72.00   M bytes
+0
+// Command: set_mapping_method -sensitive
+0
+// Command: set_verification_information fv_map_cmac_topsynv_db
+// Note: Verification information fv_map_cmac_topsynv_db does not exist. New directory created.
+// Verification information is set to /vast/projects/radway/ese-5700-fall/xbk/project_2/ESE5700-NVDLA-CMAC/fv_map_cmac_topsynv_db.
+0
+// Command: read_implementation_information fv/cmac_top -golden fv_map -revised cmac_topsynv -use_rtl_names
+// Reading implementation information from fv/cmac_top ...
+// Note: Implementation information 'fv_map.fv.json' will be used
+// Note: Implementation information 'cmac_topsynv.fv.json' will be used
+================================================================================
+          Information Category                         Count
+--------------------------------------------------------------------------------
+     Sequential instance phase                          3200
+       Sequential optimization                             0
+        Sequential duplication                             0
+         Boundary optimization                            64
+            Synthesis equation                            36
+    Combinational loop breaker                             0
+                       Mapping                             0
+================================================================================
+// Note: Read implementation information successfully.
+0
+// Command: set_parallel_option -threads 1,4 -norelease_license
+// Number of threads is set to 1,4.
+0
+// Command: set_compare_options -threads 1,4
+Set computing threads of compare to 1,4.
+0
+// Command: set env(RC_VERSION)     "23.10-p004_1"
+23.10-p004_1
+// Command: set env(CDN_SYNTH_ROOT) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86
+// Command: set CDN_SYNTH_ROOT      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86
+// Command: set env(CW_DIR) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware
+// Command: set CW_DIR      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware
+// Command: set lec_version_required "21.20249"
+21.20249
+// Command: if { ($lec_version < $lec_version_required) &&
+//              [file exists /vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/old_encrypt_sim]} {
+//              set env(CW_DIR_SIM) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/old_encrypt_sim"
+//              set CW_DIR_SIM      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/old_encrypt_sim"
+//          } else {
+//              set env(CW_DIR_SIM) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/sim"
+//              set CW_DIR_SIM      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/sim"
+//          }
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/sim
+// Command: set_multiplier_implementation boothrca -both
+0
+// Command: set_undefined_cell black_box -noascend -both
+0
+// Command: add_search_path /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing -library -both
+0
+// Command: read_library -liberty -both \
+//              /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib
+// Parsing file /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib ...
+// Warning: (RTL9.17) Cell doesn't have any output pins or all output pins are undriven (blackboxed) (occurrence:10)
+// Note: (RTL9.26) Liberty pin with internal_node use default input_map (occurrence:16)
+// Note: Read Liberty library successfully
+0
+// Command: read_design -verilog95   -golden -lastmod -noelab fv/cmac_top/fv_map.v.gz
+// Parsing file fv/cmac_top/fv_map.v.gz ...
+0
+// Command: elaborate_design -golden -root {cmac_top}
+// Golden root module is set to 'cmac_top'
+// Warning: (RTL14) Signal has input but it has no output (occurrence:39)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:16)
+0
+// Command: read_design -verilog95   -revised -lastmod -noelab out/cmac_top.syn.v
+// Parsing file out/cmac_top.syn.v ...
+0
+CPU time     : 0.50    seconds
+Elapse time  : 2       seconds
+Memory usage : 127.32  M bytes
+// Command: elaborate_design -revised -root {cmac_top}
+// Revised root module is set to 'cmac_top'
+// Warning: (RTL14) Signal has input but it has no output (occurrence:63)
+0
+// Command: write_design -golden fv_map_cmac_topsynv_db/elab.v -replace
+// Note: Wrote VERILOG design successfully
+0
+// Command: report_design_data
+============================================
+Summary           Golden         Revised
+============================================
+Design-modules        37               1
+Library-cells      12610           11487
+============================================
+Primitives      Golden              Revised
+============================================
+INPUT              161                  161
+OUTPUT              91                   91
+--------------------------------------------
+AND               9850                 9850
+BUF        *       915                  580
+DFF               1600                 1600
+INV        *      4381                 3878
+NAND       *       916                  863
+NOR        *      3512                 3322
+OR         *      3613                 3586
+XNOR       *       280                  336
+XOR        *      1616                 1707
+--------------------------------------------
+Total            26683                25722
+
+0
+// Command: report_black_box
+0
+// Command: report_modules
+Golden:
+   cmac_top 
+      csa_tree_ADD_TC_OP_6_group_2 
+      mult_signed_31_1526 
+      mult_signed_31 
+      mult_signed_31_1527 
+      mult_signed_31_1531 
+      mult_signed_31_1529 
+      mult_signed_31_1530 
+Revised:
+   cmac_top 
+0
+// Command: set_flatten_model -seq_constant
+0
+// Command: set_flatten_model -seq_constant_x_to 0
+0
+// Command: set_flatten_model -hier_seq_merge
+0
+// Command: analyze_extended_mapping fv/cmac_top/fv_map.map.do fv/cmac_top/cmac_topsynv.map.do -output fv_map_cmac_topsynv_1.map.do -input_specification rtl-n1 rtl-n2 -output_specification n1-n2 -replace -verbose
+// Information in fv/cmac_top/fv_map.map.do
+================================================================================
+          Information Category                         Count
+--------------------------------------------------------------------------------
+           Sequential Constant                             0
+              Sequential Merge                             0
+                       Mapping                          1852
+================================================================================
+// Note: File 'fv/cmac_top/fv_map.map.do' is a simplified mapping file; not an extended mapping file.
+// Information in fv/cmac_top/cmac_topsynv.map.do
+================================================================================
+          Information Category                         Count
+--------------------------------------------------------------------------------
+           Sequential Constant                             0
+              Sequential Merge                             0
+                       Mapping                          1852
+================================================================================
+// Note: File 'fv/cmac_top/cmac_topsynv.map.do' is a simplified mapping file; not an extended mapping file.
+// Analyzing extended mapping files...
+// Successfully processed 1852 mapped points.
+// Note: Detected simplified mapping file format in the input files.
+//       Output file 'fv_map_cmac_topsynv_1.map.do' will also be a simplified mapping file.
+// 1852 extended mapping information records were written out.
+
+0
+// Command: set lec_version_required "21.10142"
+21.10142
+// Command: if {$lec_version >= $lec_version_required} {
+//              puts "For safety of verification, PIs and POs should be mapped by name."
+//              set_mapping_method -mapping_file_nopipo
+//          }
+For safety of verification, PIs and POs should be mapped by name.
+// Command: set_mapping_method -mapping_file_nopipo
+0
+// Command: set_mapping_method -search_in_mapping_file
+0
+// Command: set_analyze_option -mapping_file fv_map_cmac_topsynv_1.map.do
+// Reading mapping information file fv_map_cmac_topsynv_1.map.do ...
+// 1852 mapping information records are added
+0
+// Command: check_mapping_setup -mapping_file_quality -summary
+// Note: PI and PO are ignored due to set_mapping_method -MAPPING_FILE_NOPIPO
+===============================================
+        Mapping File Quality Summary
+===============================================
+                     Golden      Revised
+-----------------------------------------------
+Valid                  1600         1600
+Mapped by File         1600         1600
+===============================================
+0
+// Command: set lec_version_required "20.10100"
+20.10100
+// Command: if {$lec_version >= $lec_version_required} {
+//              check_verification_information
+//          }
+// Command: check_verification_information
+Checking Sequential constant...
+Checking Sequential merge...
+Checking Synthesis equation...
+================================================================================
+Implementation Information Check Summary: 
+--------------------------------------------------------------------------------
+Total Sequential Constants:     0
+  Name Collision:               0
+  Name Ambiguous:               0
+  Name not Found:               0
+--------------------------------------------------------------------------------
+Total Sequential Merges:        0
+  Name Collision:               0
+  Name Ambiguous:               0
+  Name not Found:               0
+  Merge Target:
+    Name Ambiguous:             0
+    Name not Found:             0
+--------------------------------------------------------------------------------
+Total Synthesis Equations:      36
+  Module not Found:             0
+  Equation Conflict:            0
+  Equation Syntax Error:        0
+No Equation Modules:            0
+================================================================================
+0
+// Command: set_analyze_option -auto -report_map
+0
+// Command: set_system_mode lec
+// Processing Golden ...
+// Modeling Golden ...
+// Processing Revised ...
+// Modeling Revised ...
+// Balanced modeling (auto) mapped 3200 out of 3200 DFF/DLATs
+// 1600 are from mapping setup information.
+CPU time     : 1.34    seconds
+Elapse time  : 7       seconds
+Memory usage : 163.79  M bytes
+// Mapping key points ...
+// Applying mapping information ...
+// Mapped 1600 key point(s) by mapping information
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO        Total   
+--------------------------------------------------------------------------------
+Golden            161    91        252     
+--------------------------------------------------------------------------------
+Revised           161    91        252     
+================================================================================
+Mapped points: USER class
+--------------------------------------------------------------------------------
+Mapped points     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            1600      1600    
+--------------------------------------------------------------------------------
+Revised           1600      1600    
+================================================================================
+// Running automatic setup...
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO        Total   
+--------------------------------------------------------------------------------
+Golden            161    91        252     
+--------------------------------------------------------------------------------
+Revised           161    91        252     
+================================================================================
+Mapped points: USER class
+--------------------------------------------------------------------------------
+Mapped points     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            1600      1600    
+--------------------------------------------------------------------------------
+Revised           1600      1600    
+================================================================================
+// Automatic setup finished.
+0
+CPU time     : 1.98    seconds
+Elapse time  : 8       seconds
+Memory usage : 165.79  M bytes
+// Command: report_unmapped_points -summary
+There is no unmapped point
+0
+// Command: report_unmapped_points -notmapped
+There is no unmapped point
+0
+// Command: add_compared_points -all
+// 1691 compared points added to compare list
+0
+// Command: compare
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           91     1600      1691    
+================================================================================
+0
+CPU time     : 5.39    seconds
+Elapse time  : 14      seconds
+Memory usage : 173.79  M bytes
+// Command: report_compare_data -class nonequivalent -class abort -class notcompared
+0 Non-equivalent point(s) reported
+0 Abort point(s) reported
+0 Not-compared point(s) reported
+0 compared point(s) reported
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           91     1600      1691    
+================================================================================
+0
+// Command: report_verification -verbose
+================================================================================
+                            Verification Report
+--------------------------------------------------------------------------------
+Category                                                                  Count
+--------------------------------------------------------------------------------
+1. Non-standard modeling options used:                                      0
+     Tri-stated output:                                        checked
+     Revised X signals set to E:                               yes
+     Floating signals tied to Z:                               yes
+     Command "add clock" for clock-gating:                     not used
+--------------------------------------------------------------------------------
+2. Incomplete verification:                                                 0
+     All primary outputs are mapped:                           yes
+     Not-mapped DFF/DLAT is detected:                          no
+     All mapped points are added as compare points:            yes
+     All compared points are compared:                         yes
+     User added black box:                                     no
+     Black box mapped with different module name:              no
+     Empty module is not black boxed:                          no
+     Command "add ignore outputs" used:                        no
+     Always false constraints detected:                        no
+--------------------------------------------------------------------------------
+3. User modification to design:                                             0
+     Change gate type:                                         no
+     Change wire:                                              no
+     Primary input added by user:                              no
+--------------------------------------------------------------------------------
+4. Conformal Constraint Designer clock domain crossing checks recommended:  0
+     Multiple clocks in the design:                            no
+--------------------------------------------------------------------------------
+5. Design ambiguity:                                                        0
+     Duplicate module definition:                              no
+     Black box due to undefined cells:                         no
+     Golden design has abnormal ratio of unreachable gates:    no
+     Ratio of golden unreachable gates:                        0%
+     Revised design has abnormal ratio of unreachable gates:   no
+     Ratio of revised unreachable gates:                       0%
+     All primary input bus ordering is consistent:             yes
+     All primary output bus ordering is consistent:            yes
+     DFF/DLAT not compared due to disabled clock port(s):        0
+     Always X compared point is detected:                      not checked
+--------------------------------------------------------------------------------
+6. Compare Results:                                                        PASS
+     Number of EQ compare points:                              1691
+     Number of NON-EQ compare points:                          0
+     Number of Aborted compare points:                         0
+     Number of Uncompared compare points :                     0
+================================================================================
+pass
+// Command: report_statistics
+Mapping and compare statistics
+================================================================================
+                     Compare Result       Golden            Revised
+--------------------------------------------------------------------------------
+Root module name                          cmac_top          cmac_top          
+
+Primary inputs                               161                161
+   Mapped                                    161                161
+
+Primary outputs                               91                 91
+   Mapped                                     91                 91
+      Equivalent                 91
+
+State key points                            1600               1600
+   Mapped                                   1600               1600
+      Equivalent               1600
+================================================================================
+0
+// Command: write_compared_points noneq.compared_points.cmac_top.fv_map.cmac_topsynv.tcl -class noneq -tclmode -replace
+0
+// Command: set lec_version_required "21.10100"
+21.10100
+// Command: if {$lec_version >= $lec_version_required} {
+//              analyze_nonequivalent -source_diagnosis
+//              report_nonequivalent_analysis > noneq.source_diag.cmac_top.fv_map.cmac_topsynv.rpt
+//          }
+// Command: analyze_nonequivalent -source_diagnosis
+// Warning: Non-equivalent points do not exist.
+// Command: report_nonequivalent_analysis > noneq.source_diag.cmac_top.fv_map.cmac_topsynv.rpt
+0
+// Command: report_test_vector -noneq > noneq.test_vector.cmac_top.fv_map.cmac_topsynv.rpt
+0
+// Command: if {![is_pass]} {
+//              error "// ERROR: Compare was not equivalent."
+//          }
+// Command: write_verification_information
+// Verification information is written to fv_map_cmac_topsynv_db.
+0
+// Command: report_verification_information
+// Generating reports on verification information at /vast/projects/radway/ese-5700-fall/xbk/project_2/ESE5700-NVDLA-CMAC/fv_map_cmac_topsynv_db...
+LEC run scores:
+================================================================================
+Step                Score     Range          
+--------------------------------------------------------------------------------
+result_status       10        10             
+runtime             10        10             
+mapping             10        10             
+sequential_constant 5         10             
+sequential_merge    5         10             
+sequential_phase    10        10             
+datapath_analysis   5         10             
+combinational_loop  5         10             
+mismatch_detection  5         10             
+overall             65        90             
+================================================================================
+LEC results versus attributes:
+================================================================================
+Attribute           Total     Inconsistency  Combined Table                
+--------------------------------------------------------------------------------
+sequential_constant 0         0                                            
+sequential_merge    0         0                                            
+sequential_phase    1600      0              sequential_phase.json         
+================================================================================
+The tables can be viewed directly using web interface.
+// Done with reporting verification information.
+0
+// Command: report_implementation_information
+// Reporting implementation information...
+// Information summary:
+================================================================================
+        Information Category     Total      Used    Unused  Rejected     Abort
+--------------------------------------------------------------------------------
+   Sequential instance phase      3200         0      3200         0         0
+               Phase mapping         0         0         0         0         0
+         Sequential constant         0         0         0         0         0
+            Sequential merge         0         0         0         0         0
+      Sequential unreachable         0         0         0         0         0
+      Sequential duplication         0         0         0         0         0
+       Boundary optimization        64         0        64         0         0
+          Synthesis equation        36        36         0         0         0
+  Combinational loop breaker         0         0         0         0         0
+================================================================================
+0
+// Command: reset
+// Warning: Reset the system and deleting all design data
+// Warning: Existing golden design has been deleted
+// Warning: Existing golden library has been deleted
+// Warning: Existing revised design has been deleted
+// Warning: Existing revised library has been deleted
+0
+// Command: set_mapping_method -sensitive
+0
+// Command: set_verification_information rtl_fv_map_db
+// Note: Verification information rtl_fv_map_db does not exist. New directory created.
+// Verification information is set to /vast/projects/radway/ese-5700-fall/xbk/project_2/ESE5700-NVDLA-CMAC/rtl_fv_map_db.
+0
+// Command: read_implementation_information fv/cmac_top -revised fv_map -use_rtl_names
+// Reading implementation information from fv/cmac_top ...
+// Note: Implementation information 'fv_map.fv.json' will be used
+================================================================================
+          Information Category                         Count
+--------------------------------------------------------------------------------
+     Sequential instance phase                          1600
+       Sequential optimization                           286
+        Sequential duplication                             0
+         Boundary optimization                            64
+            Synthesis equation                            36
+    Combinational loop breaker                             0
+                       Mapping                             0
+================================================================================
+// Note: Read implementation information successfully.
+0
+// Command: set_parallel_option -threads 1,4 -norelease_license
+// Number of threads is set to 1,4.
+0
+// Command: set_compare_options -threads 1,4
+Set computing threads of compare to 1,4.
+0
+// Command: set env(RC_VERSION)     "23.10-p004_1"
+23.10-p004_1
+// Command: set env(CDN_SYNTH_ROOT) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86
+// Command: set CDN_SYNTH_ROOT      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86
+// Command: set env(CW_DIR) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware
+// Command: set CW_DIR      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware"
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware
+// Command: set lec_version_required "21.20249"
+21.20249
+// Command: if { ($lec_version < $lec_version_required) &&
+//              [file exists /vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/old_encrypt_sim]} {
+//              set env(CW_DIR_SIM) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/old_encrypt_sim"
+//              set CW_DIR_SIM      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/old_encrypt_sim"
+//          } else {
+//              set env(CW_DIR_SIM) "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/sim"
+//              set CW_DIR_SIM      "/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/sim"
+//          }
+/vast/projects/radway/cad-tools/cadence/installs/DDI231/GENUS231/tools.lnx86/lib/chipware/sim
+// Command: set_multiplier_implementation boothrca -both
+0
+// Command: set_undefined_cell black_box -noascend -both
+0
+// Command: add_search_path /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing -library -both
+0
+// Command: read_library -liberty -both \
+//              /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib
+// Parsing file /vast/projects/radway/cad-tools/pdks/gsclib045_all_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib ...
+// Warning: (RTL9.17) Cell doesn't have any output pins or all output pins are undriven (blackboxed) (occurrence:10)
+// Note: (RTL9.26) Liberty pin with internal_node use default input_map (occurrence:16)
+// Note: Read Liberty library successfully
+0
+CPU time     : 5.62    seconds
+Elapse time  : 16      seconds
+Memory usage : 164.24  M bytes
+// Command: set_undriven_signal 0 -golden
+0
+// Command: set_naming_style genus -golden
+0
+// Command: set_naming_rule "%s\[%d\]" -instance_array -golden
+0
+// Command: set_naming_rule "%s_reg" -register -golden
+0
+// Command: set_naming_rule "%L.%s" "%L\[%d\].%s" "%s" -instance -golden
+0
+// Command: set_naming_rule "%L.%s" "%L\[%d\].%s" "%s" -variable -golden
+0
+// Command: set_naming_rule -ungroup_separator {_} -golden
+0
+// Command: set_hdl_options -const_port_extend
+0
+// Command: set_hdl_options -unsigned_conversion_overflow on
+0
+// Command: set_hdl_option -v_to_vd on
+// Command: set_hdl_options -v_to_vd on
+// Note: '-v' to '-vd' option is 'ON'
+0
+// Command: set lec_version_required "20.10100"
+20.10100
+// Command: if {$lec_version >= $lec_version_required} {
+//          set_hdl_option -extract_macro_constraint
+//          }
+// Command: set_hdl_options -extract_macro_constraint
+0
+// Command: set lec_version_required "20.20226"
+20.20226
+// Command: if {$lec_version >= $lec_version_required} {
+//              set_hdl_options -VERILOG_INCLUDE_DIR "sep:src"
+//          } else {
+//              set_hdl_options -VERILOG_INCLUDE_DIR "sep:src:cwd"
+//          }
+// Command: set_hdl_options -VERILOG_INCLUDE_DIR sep:src
+0
+// Command: add_search_path . -design -golden
+0
+// Command: read_design -enumconstraint -define SYNTHESIS -define SYNTHESIS  -merge bbox -golden -lastmod -noelab  -sv09 rtl/NV_CLK_gate_power.v rtl/nvdla/NV_NVDLA_CMAC_CORE_cfg.v rtl/nvdla/NV_NVDLA_CMAC_CORE_rt_in.v rtl/nvdla/NV_NVDLA_CMAC_CORE_active.v rtl/nvdla/NV_NVDLA_CMAC_CORE_mac.v rtl/nvdla/NV_NVDLA_CMAC_CORE_rt_out.v rtl/nvdla/NV_NVDLA_CMAC_CORE_slcg.v rtl/nvdla/NV_NVDLA_CMAC_core.v rtl/cmac_top.v
+// Parsing file rtl/NV_CLK_gate_power.v ...
+// Parsing file rtl/nvdla/NV_NVDLA_CMAC_CORE_cfg.v ...
+// Parsing file rtl/nvdla/NV_NVDLA_CMAC_CORE_rt_in.v ...
+// Parsing file rtl/nvdla/NV_NVDLA_CMAC_CORE_active.v ...
+// Parsing file rtl/nvdla/NV_NVDLA_CMAC_CORE_mac.v ...
+// Parsing file rtl/nvdla/NV_NVDLA_CMAC_CORE_rt_out.v ...
+// Parsing file rtl/nvdla/NV_NVDLA_CMAC_CORE_slcg.v ...
+// Parsing file rtl/nvdla/NV_NVDLA_CMAC_core.v ...
+// Parsing file rtl/cmac_top.v ...
+0
+// Command: elaborate_design -golden -root {cmac_top} -rootonly 
+// Golden root module is set to 'cmac_top'
+// Warning: (RTL1.5b) Potential loss of RHS msb or carry-out bit (occurrence:1)
+// Warning: (RTL6.1) X created due to the assignment of value X (occurrence:177)
+// Warning: (RTL7.10c) Bit-wise operation with different data sizes (occurrence:8)
+// Note: (RTL8.1) Multiple multipliers/dividers are in module/entity (occurrence:1)
+// Warning: (RTL8.3) Unreachable DFF/DLAT is removed (occurrence:3)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:83)
+// Note: (VLG9.2) The `define macro is used (occurrence:6)
+// Warning: (DIR6.2) Supported compiler directive is detected (occurrence:116)
+// Note: (DIR6.3) Conditional compiler directive clause is effective (occurrence:15)
+// Note: (HRC3.5b) Open output port connection is detected (occurrence:1)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:10)
+// Warning: (HRC3.16) A wire is declared, but not used in the module (occurrence:16)
+0
+// Command: read_design -verilog95   -revised -lastmod -noelab fv/cmac_top/fv_map.v.gz
+// Parsing file fv/cmac_top/fv_map.v.gz ...
+0
+// Command: elaborate_design -revised -root {cmac_top}
+// Revised root module is set to 'cmac_top'
+// Warning: (RTL14) Signal has input but it has no output (occurrence:39)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:16)
+0
+// Command: write_design -golden rtl_fv_map_db/elab.v -replace
+// Note: Wrote VERILOG design successfully
+0
+// Command: uniquify -all -nolib -golden
+Uniquified 6 instance(s) referring to module 'NV_NVDLA_CMAC_CORE_slcg' in Golden
+Uniquified 3 instance(s) referring to module 'NV_NVDLA_CMAC_CORE_mac' in Golden
+Uniquified 32 instance(s) referring to module 'VDW_mult_boothrca_s8_s8_16' in Golden
+Uniquified 3 module(s)
+0
+// Command: report_design_data
+============================================
+Summary           Golden         Revised
+============================================
+Design-modules        84              37
+Library-cells        434           12610
+============================================
+Primitives      Golden              Revised
+============================================
+INPUT              161                  161
+OUTPUT              91                   91
+--------------------------------------------
+AND        *      7236                 9850
+BUF        *         0                  915
+DFF        *      1883                 1600
+INV        *       723                 4381
+MUX        *      3265                    0
+NAND       *       128                  916
+NOR        *      1024                 3512
+OR         *      1430                 3613
+WIRE       *      1817                    0
+XNOR       *      1152                  280
+XOR        *      3756                 1616
+------ word-level --------------------------
+ADD        *        28                    0
+MULT       *        32                    0
+WAND       *        65                    0
+WMUX       *       369                    0
+------ don't care --------------------------
+X-assignments     1492                    0
+--------------------------------------------
+Total            23906                26683
+
+0
+// Command: report_black_box
+0
+// Command: report_modules
+Golden:
+   cmac_top 
+      NV_NVDLA_CMAC_core 
+         NV_NVDLA_CMAC_CORE_cfg 
+         NV_NVDLA_CMAC_CORE_rt_in 
+         NV_NVDLA_CMAC_CORE_active 
+         NV_NVDLA_CMAC_CORE_mac 
+            mult_signed_31 
+            mult_signed_31_1531 
+            mult_signed_31_1530 
+            mult_signed_31_1529 
+            mult_signed_31_1527 
+            mult_signed_31_1526 
+            VDW_ADD_19_1_0 
+         NV_NVDLA_CMAC_CORE_mac_0 
+            mult_signed_31 
+            mult_signed_31_1531 
+            mult_signed_31_1530 
+            mult_signed_31_1529 
+            mult_signed_31_1527 
+            mult_signed_31_1526 
+            VDW_ADD_19_1_0 
+         NV_NVDLA_CMAC_CORE_mac_1 
+            mult_signed_31 
+            mult_signed_31_1531 
+            mult_signed_31_1530 
+            mult_signed_31_1529 
+            mult_signed_31_1527 
+            mult_signed_31_1526 
+            VDW_ADD_19_1_0 
+         NV_NVDLA_CMAC_CORE_mac_2 
+            mult_signed_31 
+            mult_signed_31_1531 
+            mult_signed_31_1530 
+            mult_signed_31_1529 
+            mult_signed_31_1527 
+            mult_signed_31_1526 
+            VDW_ADD_19_1_0 
+         NV_NVDLA_CMAC_CORE_rt_out 
+         NV_NVDLA_CMAC_CORE_slcg 
+            NV_CLK_gate_power 
+         NV_NVDLA_CMAC_CORE_slcg_0 
+            NV_CLK_gate_power 
+         NV_NVDLA_CMAC_CORE_slcg_1 
+            NV_CLK_gate_power 
+         NV_NVDLA_CMAC_CORE_slcg_2 
+            NV_CLK_gate_power 
+         NV_NVDLA_CMAC_CORE_slcg_3 
+            NV_CLK_gate_power 
+         NV_NVDLA_CMAC_CORE_slcg_4 
+            NV_CLK_gate_power 
+         NV_NVDLA_CMAC_CORE_slcg_5 
+            NV_CLK_gate_power 
+Revised:
+   cmac_top 
+      csa_tree_ADD_TC_OP_6_group_2 
+      mult_signed_31_1526 
+      mult_signed_31 
+      mult_signed_31_1527 
+      mult_signed_31_1531 
+      mult_signed_31_1529 
+      mult_signed_31_1530 
+0
+// Command: set_flatten_model -seq_constant
+0
+// Command: set_flatten_model -seq_constant_x_to 0
+0
+// Command: set_flatten_model -hier_seq_merge
+0
+// Command: set_flatten_model -balanced_modeling
+0
+// Command: set lec_version_required "21.10142"
+21.10142
+// Command: if {$lec_version >= $lec_version_required} {
+//              puts "For safety of verification, PIs and POs should be mapped by name."
+//              set_mapping_method -mapping_file_nopipo
+//          }
+For safety of verification, PIs and POs should be mapped by name.
+// Command: set_mapping_method -mapping_file_nopipo
+0
+// Command: set_mapping_method -search_in_mapping_file
+0
+// Command: set_analyze_option -mapping_file fv/cmac_top/fv_map.map.do
+// Reading mapping information file fv/cmac_top/fv_map.map.do ...
+// Note: Genus pin mapping file detected. Using RTL names for mapping
+// Note: Converted 1600 name(s) from Genus pin mapping file to RTL name(s)
+// 1852 mapping information records are added
+0
+// Command: check_mapping_setup -mapping_file_quality -summary
+// Note: PI and PO are ignored due to set_mapping_method -MAPPING_FILE_NOPIPO
+===============================================
+        Mapping File Quality Summary
+===============================================
+                     Golden      Revised
+-----------------------------------------------
+Valid                  1600         1600
+Mapped by File         1600         1600
+Unmapped                283            0
+===============================================
+0
+// Command: set lec_version_required "20.10100"
+20.10100
+// Command: if {$lec_version >= $lec_version_required} {
+//              check_verification_information
+//          }
+// Command: check_verification_information
+Checking Sequential constant...
+Checking Sequential merge...
+Checking Synthesis equation...
+================================================================================
+Implementation Information Check Summary: 
+--------------------------------------------------------------------------------
+Total Sequential Constants:     0
+  Name Collision:               0
+  Name Ambiguous:               0
+  Name not Found:               0
+--------------------------------------------------------------------------------
+Total Sequential Merges:        279
+  Name Collision:               0
+  Name Ambiguous:               0
+  Name not Found:               0
+  Merge Target:
+    Name Ambiguous:             0
+    Name not Found:             0
+--------------------------------------------------------------------------------
+Total Synthesis Equations:      36
+  Module not Found:             0
+  Equation Conflict:            0
+  Equation Syntax Error:        0
+No Equation Modules:            0
+================================================================================
+0
+// Command: set_analyze_option -auto -report_map
+0
+// Command: write_hier_compare_dofile hier_tmp2.lec.do -verbose -noexact_pin_match -constraint -usage \
+//          -replace -balanced_extraction -input_output_pin_equivalence \
+//          -prepend_string "report_design_data; report_unmapped_points -summary; report_unmapped_points -notmapped; analyze_datapath -module -verbose; eval analyze_datapath $DATAPATH_SOLVER_OPTION -verbose"
+// The following settings are used for hierarchical dofile generation:
+// Modeling Options:
+    Auto setup disabled
+    GATED_Clock modeling enabled
+// Mapping Method:
+    Name Only
+--------------------------------------------------------------------------------
+// Flattening Golden and Revised designs ...
+--------------------------------------------------------------------------------
+// Read in 279 merge group(s) from verification information.
+// Processing Golden ...
+// Modeling Golden ...
+// Warning: (F34) Converted 1492 X assignment(s) as don't care(s)
+// (F21) Merged 279 DFF/DLAT(s) due to added instance equivalences (flatten)
+// Processing Revised ...
+// Modeling Revised ...
+// Balanced modeling mapped 3200 out of 3483 DFF/DLATs
+// 1600 are from mapping setup information.
+// (F18) Converted 1 DFF/DLAT(s) in (G) to ZERO/ONE
+// Warning: Golden and Revised have different numbers of key points:
+// Golden  key points = 2135
+// Revised key points = 1852
+// Warning: Automatic key point mapping is skipped
+// Command: MAP KEy Points
+// Mapping key points ...
+// Applying mapping information ...
+// Mapped 1600 key point(s) by mapping information
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO        Total   
+--------------------------------------------------------------------------------
+Golden            161    91        252     
+--------------------------------------------------------------------------------
+Revised           161    91        252     
+================================================================================
+Mapped points: USER class
+--------------------------------------------------------------------------------
+Mapped points     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            1600      1600    
+--------------------------------------------------------------------------------
+Revised           1600      1600    
+================================================================================
+// Note: A key point group is counted as one key point
+// Golden has 77 key point groups
+Unmapped points:
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF       Total   
+--------------------------------------------------------------------------------
+Unreachable       4         4       
+================================================================================
+CPU time     : 7.33    seconds
+Elapse time  : 22      seconds
+Memory usage : 188.76  M bytes
+--------------------------------------------------------------------------------
+// Starting hierarchical dofile generation ...
+--------------------------------------------------------------------------------
+// Total Matching Module Instance Pairs =  1
+// Module Instantiation Ratio in Golden = 1.00
+// Module Instantiation Ratio in Revised = 1.00
+// Gathering Instance Boundary Information ...
+// Extracting Constraints in Golden ...
+// Extracting Constraints in Revised ...
+// Extracting logic-cone properties of pins ...
+// Balancing Constraints ...
+// boundary_change values use the revised names to match.
+// Resolving Constraints ...
+// Writing hierarchical dofile ...
+# The following Golden modules are not written because of non-matching
+# instance names in Revised:
+# NV_NVDLA_CMAC_CORE_mac (Instance: u_core/u_mac_0) (G)
+# NV_NVDLA_CMAC_CORE_active (Instance: u_core/u_active) (G)
+# NV_NVDLA_CMAC_CORE_rt_in (Instance: u_core/u_rt_in) (G)
+# NV_NVDLA_CMAC_core (Instance: u_core) (G)
+# NV_NVDLA_CMAC_CORE_mac_0 (Instance: u_core/u_mac_1) (G)
+# NV_NVDLA_CMAC_CORE_mac_1 (Instance: u_core/u_mac_2) (G)
+# NV_NVDLA_CMAC_CORE_mac_2 (Instance: u_core/u_mac_3) (G)
+# NV_NVDLA_CMAC_CORE_rt_out (Instance: u_core/u_rt_out) (G)
+# The following Revised modules are not written because of non-matching
+# instance names in Golden:
+# csa_tree_ADD_TC_OP_6_group_2 (Instance: u_core_u_mac_3_csa_tree_ADD_TC_OP_6_groupi) (R)
+# mult_signed_31 (Instance: u_core_u_mac_0_mul_94_55) (R)
+# mult_signed_31_1526 (Instance: u_core_u_mac_0_mul_92_55) (R)
+# mult_signed_31_1527 (Instance: u_core_u_mac_0_mul_96_55) (R)
+# mult_signed_31_1529 (Instance: u_core_u_mac_1_mul_100_55) (R)
+# mult_signed_31_1530 (Instance: u_core_u_mac_0_mul_102_55) (R)
+# mult_signed_31_1531 (Instance: u_core_u_mac_0_mul_104_55) (R)
+1 module pairs are written for hierarchical comparison
+// Command: report mapped point -summary -method
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO        Total   
+--------------------------------------------------------------------------------
+Golden            161    91        252     
+--------------------------------------------------------------------------------
+Revised           161    91        252     
+================================================================================
+Mapped points: USER class
+--------------------------------------------------------------------------------
+Mapped points     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            1600      1600    
+--------------------------------------------------------------------------------
+Revised           1600      1600    
+================================================================================
+// Note: A key point group is counted as one key point
+// Golden has 77 key point groups
+================================================================================
+Mapping method    PI     PO     DFF    Total 
+--------------------------------------------------------------------------------
+Name              161    91     0      252   
+User              0      0      1600   1600  
+================================================================================
+// Command: report unmapped point -summary
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF       Total   
+--------------------------------------------------------------------------------
+Unreachable       4         4       
+================================================================================
+0
+// Command: run_hier_compare hier_tmp2.lec.do -dynamic_hierarchy
+// Command: vpxmode
+// Command: delete set_seq_merge
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[0]  /u_core/u_active/dat_actv_data_reg1[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[0]  /u_core/u_active/dat_actv_data_reg2[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[0]  /u_core/u_active/dat_actv_data_reg3[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[1]  /u_core/u_active/dat_actv_data_reg1[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[1]  /u_core/u_active/dat_actv_data_reg2[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[1]  /u_core/u_active/dat_actv_data_reg3[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[2]  /u_core/u_active/dat_actv_data_reg1[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[2]  /u_core/u_active/dat_actv_data_reg2[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[2]  /u_core/u_active/dat_actv_data_reg3[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[3]  /u_core/u_active/dat_actv_data_reg1[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[3]  /u_core/u_active/dat_actv_data_reg2[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[3]  /u_core/u_active/dat_actv_data_reg3[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[4]  /u_core/u_active/dat_actv_data_reg1[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[4]  /u_core/u_active/dat_actv_data_reg2[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[4]  /u_core/u_active/dat_actv_data_reg3[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[5]  /u_core/u_active/dat_actv_data_reg1[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[5]  /u_core/u_active/dat_actv_data_reg2[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[5]  /u_core/u_active/dat_actv_data_reg3[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[6]  /u_core/u_active/dat_actv_data_reg1[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[6]  /u_core/u_active/dat_actv_data_reg2[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[6]  /u_core/u_active/dat_actv_data_reg3[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[7]  /u_core/u_active/dat_actv_data_reg1[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[7]  /u_core/u_active/dat_actv_data_reg2[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[7]  /u_core/u_active/dat_actv_data_reg3[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[8]  /u_core/u_active/dat_actv_data_reg1[8] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[8]  /u_core/u_active/dat_actv_data_reg2[8] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[8]  /u_core/u_active/dat_actv_data_reg3[8] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[9]  /u_core/u_active/dat_actv_data_reg1[9] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[9]  /u_core/u_active/dat_actv_data_reg2[9] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[9]  /u_core/u_active/dat_actv_data_reg3[9] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[10]  /u_core/u_active/dat_actv_data_reg1[10] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[10]  /u_core/u_active/dat_actv_data_reg2[10] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[10]  /u_core/u_active/dat_actv_data_reg3[10] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[11]  /u_core/u_active/dat_actv_data_reg1[11] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[11]  /u_core/u_active/dat_actv_data_reg2[11] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[11]  /u_core/u_active/dat_actv_data_reg3[11] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[12]  /u_core/u_active/dat_actv_data_reg1[12] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[12]  /u_core/u_active/dat_actv_data_reg2[12] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[12]  /u_core/u_active/dat_actv_data_reg3[12] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[13]  /u_core/u_active/dat_actv_data_reg1[13] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[13]  /u_core/u_active/dat_actv_data_reg2[13] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[13]  /u_core/u_active/dat_actv_data_reg3[13] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[14]  /u_core/u_active/dat_actv_data_reg1[14] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[14]  /u_core/u_active/dat_actv_data_reg2[14] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[14]  /u_core/u_active/dat_actv_data_reg3[14] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[15]  /u_core/u_active/dat_actv_data_reg1[15] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[15]  /u_core/u_active/dat_actv_data_reg2[15] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[15]  /u_core/u_active/dat_actv_data_reg3[15] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[16]  /u_core/u_active/dat_actv_data_reg1[16] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[16]  /u_core/u_active/dat_actv_data_reg2[16] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[16]  /u_core/u_active/dat_actv_data_reg3[16] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[17]  /u_core/u_active/dat_actv_data_reg1[17] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[17]  /u_core/u_active/dat_actv_data_reg2[17] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[17]  /u_core/u_active/dat_actv_data_reg3[17] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[18]  /u_core/u_active/dat_actv_data_reg1[18] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[18]  /u_core/u_active/dat_actv_data_reg2[18] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[18]  /u_core/u_active/dat_actv_data_reg3[18] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[19]  /u_core/u_active/dat_actv_data_reg1[19] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[19]  /u_core/u_active/dat_actv_data_reg2[19] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[19]  /u_core/u_active/dat_actv_data_reg3[19] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[20]  /u_core/u_active/dat_actv_data_reg1[20] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[20]  /u_core/u_active/dat_actv_data_reg2[20] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[20]  /u_core/u_active/dat_actv_data_reg3[20] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[21]  /u_core/u_active/dat_actv_data_reg1[21] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[21]  /u_core/u_active/dat_actv_data_reg2[21] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[21]  /u_core/u_active/dat_actv_data_reg3[21] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[22]  /u_core/u_active/dat_actv_data_reg1[22] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[22]  /u_core/u_active/dat_actv_data_reg2[22] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[22]  /u_core/u_active/dat_actv_data_reg3[22] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[23]  /u_core/u_active/dat_actv_data_reg1[23] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[23]  /u_core/u_active/dat_actv_data_reg2[23] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[23]  /u_core/u_active/dat_actv_data_reg3[23] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[24]  /u_core/u_active/dat_actv_data_reg1[24] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[24]  /u_core/u_active/dat_actv_data_reg2[24] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[24]  /u_core/u_active/dat_actv_data_reg3[24] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[25]  /u_core/u_active/dat_actv_data_reg1[25] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[25]  /u_core/u_active/dat_actv_data_reg2[25] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[25]  /u_core/u_active/dat_actv_data_reg3[25] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[26]  /u_core/u_active/dat_actv_data_reg1[26] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[26]  /u_core/u_active/dat_actv_data_reg2[26] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[26]  /u_core/u_active/dat_actv_data_reg3[26] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[27]  /u_core/u_active/dat_actv_data_reg1[27] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[27]  /u_core/u_active/dat_actv_data_reg2[27] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[27]  /u_core/u_active/dat_actv_data_reg3[27] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[28]  /u_core/u_active/dat_actv_data_reg1[28] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[28]  /u_core/u_active/dat_actv_data_reg2[28] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[28]  /u_core/u_active/dat_actv_data_reg3[28] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[29]  /u_core/u_active/dat_actv_data_reg1[29] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[29]  /u_core/u_active/dat_actv_data_reg2[29] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[29]  /u_core/u_active/dat_actv_data_reg3[29] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[30]  /u_core/u_active/dat_actv_data_reg1[30] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[30]  /u_core/u_active/dat_actv_data_reg2[30] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[30]  /u_core/u_active/dat_actv_data_reg3[30] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[31]  /u_core/u_active/dat_actv_data_reg1[31] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[31]  /u_core/u_active/dat_actv_data_reg2[31] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[31]  /u_core/u_active/dat_actv_data_reg3[31] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[32]  /u_core/u_active/dat_actv_data_reg1[32] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[32]  /u_core/u_active/dat_actv_data_reg2[32] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[32]  /u_core/u_active/dat_actv_data_reg3[32] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[33]  /u_core/u_active/dat_actv_data_reg1[33] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[33]  /u_core/u_active/dat_actv_data_reg2[33] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[33]  /u_core/u_active/dat_actv_data_reg3[33] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[34]  /u_core/u_active/dat_actv_data_reg1[34] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[34]  /u_core/u_active/dat_actv_data_reg2[34] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[34]  /u_core/u_active/dat_actv_data_reg3[34] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[35]  /u_core/u_active/dat_actv_data_reg1[35] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[35]  /u_core/u_active/dat_actv_data_reg2[35] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[35]  /u_core/u_active/dat_actv_data_reg3[35] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[36]  /u_core/u_active/dat_actv_data_reg1[36] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[36]  /u_core/u_active/dat_actv_data_reg2[36] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[36]  /u_core/u_active/dat_actv_data_reg3[36] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[37]  /u_core/u_active/dat_actv_data_reg1[37] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[37]  /u_core/u_active/dat_actv_data_reg2[37] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[37]  /u_core/u_active/dat_actv_data_reg3[37] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[38]  /u_core/u_active/dat_actv_data_reg1[38] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[38]  /u_core/u_active/dat_actv_data_reg2[38] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[38]  /u_core/u_active/dat_actv_data_reg3[38] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[39]  /u_core/u_active/dat_actv_data_reg1[39] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[39]  /u_core/u_active/dat_actv_data_reg2[39] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[39]  /u_core/u_active/dat_actv_data_reg3[39] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[40]  /u_core/u_active/dat_actv_data_reg1[40] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[40]  /u_core/u_active/dat_actv_data_reg2[40] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[40]  /u_core/u_active/dat_actv_data_reg3[40] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[41]  /u_core/u_active/dat_actv_data_reg1[41] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[41]  /u_core/u_active/dat_actv_data_reg2[41] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[41]  /u_core/u_active/dat_actv_data_reg3[41] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[42]  /u_core/u_active/dat_actv_data_reg1[42] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[42]  /u_core/u_active/dat_actv_data_reg2[42] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[42]  /u_core/u_active/dat_actv_data_reg3[42] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[43]  /u_core/u_active/dat_actv_data_reg1[43] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[43]  /u_core/u_active/dat_actv_data_reg2[43] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[43]  /u_core/u_active/dat_actv_data_reg3[43] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[44]  /u_core/u_active/dat_actv_data_reg1[44] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[44]  /u_core/u_active/dat_actv_data_reg2[44] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[44]  /u_core/u_active/dat_actv_data_reg3[44] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[45]  /u_core/u_active/dat_actv_data_reg1[45] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[45]  /u_core/u_active/dat_actv_data_reg2[45] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[45]  /u_core/u_active/dat_actv_data_reg3[45] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[46]  /u_core/u_active/dat_actv_data_reg1[46] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[46]  /u_core/u_active/dat_actv_data_reg2[46] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[46]  /u_core/u_active/dat_actv_data_reg3[46] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[47]  /u_core/u_active/dat_actv_data_reg1[47] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[47]  /u_core/u_active/dat_actv_data_reg2[47] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[47]  /u_core/u_active/dat_actv_data_reg3[47] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[48]  /u_core/u_active/dat_actv_data_reg1[48] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[48]  /u_core/u_active/dat_actv_data_reg2[48] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[48]  /u_core/u_active/dat_actv_data_reg3[48] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[49]  /u_core/u_active/dat_actv_data_reg1[49] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[49]  /u_core/u_active/dat_actv_data_reg2[49] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[49]  /u_core/u_active/dat_actv_data_reg3[49] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[50]  /u_core/u_active/dat_actv_data_reg1[50] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[50]  /u_core/u_active/dat_actv_data_reg2[50] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[50]  /u_core/u_active/dat_actv_data_reg3[50] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[51]  /u_core/u_active/dat_actv_data_reg1[51] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[51]  /u_core/u_active/dat_actv_data_reg2[51] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[51]  /u_core/u_active/dat_actv_data_reg3[51] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[52]  /u_core/u_active/dat_actv_data_reg1[52] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[52]  /u_core/u_active/dat_actv_data_reg2[52] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[52]  /u_core/u_active/dat_actv_data_reg3[52] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[53]  /u_core/u_active/dat_actv_data_reg1[53] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[53]  /u_core/u_active/dat_actv_data_reg2[53] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[53]  /u_core/u_active/dat_actv_data_reg3[53] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[54]  /u_core/u_active/dat_actv_data_reg1[54] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[54]  /u_core/u_active/dat_actv_data_reg2[54] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[54]  /u_core/u_active/dat_actv_data_reg3[54] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[55]  /u_core/u_active/dat_actv_data_reg1[55] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[55]  /u_core/u_active/dat_actv_data_reg2[55] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[55]  /u_core/u_active/dat_actv_data_reg3[55] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[56]  /u_core/u_active/dat_actv_data_reg1[56] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[56]  /u_core/u_active/dat_actv_data_reg2[56] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[56]  /u_core/u_active/dat_actv_data_reg3[56] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[57]  /u_core/u_active/dat_actv_data_reg1[57] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[57]  /u_core/u_active/dat_actv_data_reg2[57] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[57]  /u_core/u_active/dat_actv_data_reg3[57] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[58]  /u_core/u_active/dat_actv_data_reg1[58] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[58]  /u_core/u_active/dat_actv_data_reg2[58] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[58]  /u_core/u_active/dat_actv_data_reg3[58] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[59]  /u_core/u_active/dat_actv_data_reg1[59] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[59]  /u_core/u_active/dat_actv_data_reg2[59] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[59]  /u_core/u_active/dat_actv_data_reg3[59] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[60]  /u_core/u_active/dat_actv_data_reg1[60] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[60]  /u_core/u_active/dat_actv_data_reg2[60] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[60]  /u_core/u_active/dat_actv_data_reg3[60] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[61]  /u_core/u_active/dat_actv_data_reg1[61] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[61]  /u_core/u_active/dat_actv_data_reg2[61] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[61]  /u_core/u_active/dat_actv_data_reg3[61] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[62]  /u_core/u_active/dat_actv_data_reg1[62] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[62]  /u_core/u_active/dat_actv_data_reg2[62] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[62]  /u_core/u_active/dat_actv_data_reg3[62] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[63]  /u_core/u_active/dat_actv_data_reg1[63] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[63]  /u_core/u_active/dat_actv_data_reg2[63] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_data_reg0[63]  /u_core/u_active/dat_actv_data_reg3[63] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[0]  /u_core/u_active/dat_actv_nz_reg1[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[0]  /u_core/u_active/dat_actv_nz_reg2[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[0]  /u_core/u_active/dat_actv_nz_reg3[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[1]  /u_core/u_active/dat_actv_nz_reg1[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[1]  /u_core/u_active/dat_actv_nz_reg2[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[1]  /u_core/u_active/dat_actv_nz_reg3[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[2]  /u_core/u_active/dat_actv_nz_reg1[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[2]  /u_core/u_active/dat_actv_nz_reg2[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[2]  /u_core/u_active/dat_actv_nz_reg3[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[3]  /u_core/u_active/dat_actv_nz_reg1[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[3]  /u_core/u_active/dat_actv_nz_reg2[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[3]  /u_core/u_active/dat_actv_nz_reg3[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[4]  /u_core/u_active/dat_actv_nz_reg1[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[4]  /u_core/u_active/dat_actv_nz_reg2[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[4]  /u_core/u_active/dat_actv_nz_reg3[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[5]  /u_core/u_active/dat_actv_nz_reg1[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[5]  /u_core/u_active/dat_actv_nz_reg2[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[5]  /u_core/u_active/dat_actv_nz_reg3[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[6]  /u_core/u_active/dat_actv_nz_reg1[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[6]  /u_core/u_active/dat_actv_nz_reg2[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[6]  /u_core/u_active/dat_actv_nz_reg3[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[7]  /u_core/u_active/dat_actv_nz_reg1[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[7]  /u_core/u_active/dat_actv_nz_reg2[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_nz_reg0[7]  /u_core/u_active/dat_actv_nz_reg3[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg0[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg0[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg0[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg0[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg0[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg0[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg0[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg1[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg2[7] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[0] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[1] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[2] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[3] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[4] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[5] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[6] -Golden
+// Command: set_seq_merge /u_core/u_active/dat_actv_pvld_reg0[0]  /u_core/u_active/dat_actv_pvld_reg3[7] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_pvld[1] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_pvld[2] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_pvld[3] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_pvld[4] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_pvld[5] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_pvld[6] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_pvld[7] -Golden
+// Command: set_seq_merge /u_core/u_active/wt0_actv_pvld[0]  /u_core/u_active/wt0_actv_vld -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_pvld[1] -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_pvld[2] -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_pvld[3] -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_pvld[4] -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_pvld[5] -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_pvld[6] -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_pvld[7] -Golden
+// Command: set_seq_merge /u_core/u_active/wt1_actv_pvld[0]  /u_core/u_active/wt1_actv_vld -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_pvld[1] -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_pvld[2] -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_pvld[3] -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_pvld[4] -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_pvld[5] -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_pvld[6] -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_pvld[7] -Golden
+// Command: set_seq_merge /u_core/u_active/wt2_actv_pvld[0]  /u_core/u_active/wt2_actv_vld -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_pvld[1] -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_pvld[2] -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_pvld[3] -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_pvld[4] -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_pvld[5] -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_pvld[6] -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_pvld[7] -Golden
+// Command: set_seq_merge /u_core/u_active/wt3_actv_pvld[0]  /u_core/u_active/wt3_actv_vld -Golden
+// Command: tclmode
+// Running Module cmac_top and cmac_top
+// Command: set_root_module cmac_top -Golden
+// Warning: Golden root module is already at 'cmac_top'
+0
+// Command: set_root_module cmac_top -Revised
+// Warning: Revised root module is already at 'cmac_top'
+0
+// Command: set_module_property -instance / -Golden
+0
+// Command: set_module_property -instance / -Revised
+0
+// Command: report_black_box -NOHidden
+0
+// Command: set_system_mode lec
+// Processing Golden ...
+// Modeling Golden ...
+// Warning: (F34) Converted 1492 X assignment(s) as don't care(s)
+// (F21) Merged 279 DFF/DLAT(s) due to added instance equivalences (flatten)
+// Processing Revised ...
+// Modeling Revised ...
+// Balanced modeling mapped 3200 out of 3483 DFF/DLATs
+// 1600 are from mapping setup information.
+// (F18) Converted 1 DFF/DLAT(s) in (G) to ZERO/ONE
+CPU time     : 7.86    seconds
+Elapse time  : 22      seconds
+Memory usage : 193.74  M bytes
+// Warning: Golden and Revised have different numbers of key points:
+// Golden  key points = 2135
+// Revised key points = 1852
+// Mapping key points ...
+// Applying mapping information ...
+// Mapped 1600 key point(s) by mapping information
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO        Total   
+--------------------------------------------------------------------------------
+Golden            161    91        252     
+--------------------------------------------------------------------------------
+Revised           161    91        252     
+================================================================================
+Mapped points: USER class
+--------------------------------------------------------------------------------
+Mapped points     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            1600      1600    
+--------------------------------------------------------------------------------
+Revised           1600      1600    
+================================================================================
+// Note: A key point group is counted as one key point
+// Golden has 77 key point groups
+Unmapped points:
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF       Total   
+--------------------------------------------------------------------------------
+Unreachable       4         4       
+================================================================================
+// Running automatic setup...
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO        Total   
+--------------------------------------------------------------------------------
+Golden            161    91        252     
+--------------------------------------------------------------------------------
+Revised           161    91        252     
+================================================================================
+Mapped points: USER class
+--------------------------------------------------------------------------------
+Mapped points     DFF       Total   
+--------------------------------------------------------------------------------
+Golden            1600      1600    
+--------------------------------------------------------------------------------
+Revised           1600      1600    
+================================================================================
+// Note: A key point group is counted as one key point
+// Golden has 77 key point groups
+Unmapped points:
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF       Total   
+--------------------------------------------------------------------------------
+Unreachable       4         4       
+================================================================================
+// Automatic setup finished.
+0
+CPU time     : 8.45    seconds
+Elapse time  : 23      seconds
+Memory usage : 193.74  M bytes
+// Command: report_design_data
+============================================
+Summary           Golden         Revised
+============================================
+Design-modules        84              37
+Library-cells        434           12610
+============================================
+Primitives      Golden              Revised
+============================================
+INPUT              161                  161
+OUTPUT              91                   91
+--------------------------------------------
+AND        *      7236                 9850
+BUF        *         0                  915
+DFF        *      1883                 1600
+INV        *       723                 4381
+MUX        *      3265                    0
+NAND       *       128                  916
+NOR        *      1024                 3512
+OR         *      1430                 3613
+WIRE       *      1817                    0
+XNOR       *      1152                  280
+XOR        *      3756                 1616
+------ word-level --------------------------
+ADD        *        28                    0
+MULT       *        32                    0
+WAND       *        65                    0
+WMUX       *       369                    0
+------ don't care --------------------------
+X-assignments     1492                    0
+--------------------------------------------
+Total            23906                26683
+
+// Command: report_unmapped_points -summary
+================================================================================
+Golden:
+--------------------------------------------------------------------------------
+Unmapped points   DFF       Total   
+--------------------------------------------------------------------------------
+Unreachable       4         4       
+================================================================================
+// Command: report_unmapped_points -notmapped
+
+0 unmapped points reported
+// Command: analyze_datapath -module -verbose
+// Note: Multithreaded module datapath analysis (MDP) is enabled
+// 36 datapath modules are detected based on verification information.
+// Note: u_core_u_mac_0_csa_tree_ADD_TC_OP_6_groupi : quality evaluated 100% success 
+// Note: u_core_u_mac_1_csa_tree_ADD_TC_OP_6_groupi : quality evaluated 100% success 
+// Note: u_core_u_mac_2_csa_tree_ADD_TC_OP_6_groupi : quality evaluated 100% success 
+// Note: u_core_u_mac_3_csa_tree_ADD_TC_OP_6_groupi : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_92_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_92_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_92_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_92_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_94_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_106_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_94_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_106_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_94_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_106_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_94_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_106_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_96_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_96_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_96_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_96_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_98_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_104_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_98_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_104_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_98_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_104_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_98_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_104_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_100_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_100_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_100_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_100_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_0_mul_102_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_1_mul_102_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_2_mul_102_55 : quality evaluated 100% success 
+// Note: u_core_u_mac_3_mul_102_55 : quality evaluated 100% success 
+// Command: analyze_datapath -flowgraph -verbose
+0
+CPU time     : 38.25   seconds
+Elapse time  : 98      seconds
+Memory usage : 213.74  M bytes
+// Command: add_compared_points -all
+// 1691 compared points added to compare list
+0
+// Command: compare -noneq_stop 1  -threads 1,4
+// Compare will stop on the 1st non-equivalent point
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           91     1600      1691    
+================================================================================
+Compare results of merged compare points                            
+================================================================================
+Compared points      DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           216       216     
+================================================================================
+Compare results of instance/output/pin equivalences and/or sequential merge      
+================================================================================
+Compared points      DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           495       495     
+================================================================================
+CPU time     : 44.16   seconds
+Elapse time  : 106     seconds
+Memory usage : 213.09  M bytes
+// Command: analyze abort -compare
+There is no abort/specified point to be analyzed.
+// Command: save_hier_compare_result
+0
+CPU time     : 44.30   seconds
+Elapse time  : 106     seconds
+Memory usage : 221.09  M bytes
+// Command: set_system_mode setup
+0
+// Command: usage
+CPU time     : 44.30   seconds
+Memory usage : 221.09  M bytes
+0
+Processed 1 out of 1 module pairs	EQ: 1	NEQ: 0	ABORT: 0
+
+================================================================================
+Module Comparison Results
+--------------------------------------------------------------------------------
+Equivalent                     1
+--------------------------------------------------------------------------------
+Total                          1/1
+--------------------------------------------------------------------------------
+Hierarchical compare : Equivalent 
+================================================================================
+0
+// Command: report_hier_compare_result -dynamicflattened
+0
+// Command: report_verification -hier -verbose
+================================================================================
+                            Verification Report
+--------------------------------------------------------------------------------
+Category                                                                  Count
+--------------------------------------------------------------------------------
+1. Non-standard modeling options used:                                      1
+     Tri-stated output:                                        checked
+     Revised X signals set to E:                               yes
+     Floating signals tied to Z:                               no *
+     Command "add clock" for clock-gating:                     not used
+--------------------------------------------------------------------------------
+2. Incomplete verification:                                                 0
+     All primary outputs are mapped:                           yes
+     Not-mapped DFF/DLAT is detected:                          no
+     All mapped points are added as compare points:            yes
+     All compared points are compared:                         yes
+     User added black box:                                     no
+     Black box mapped with different module name:              no
+     Empty module is not black boxed:                          no
+     Command "add ignore outputs" used:                        no
+     Always false constraints detected:                        no
+--------------------------------------------------------------------------------
+3. User modification to design:                                             0
+     Change gate type:                                         no
+     Change wire:                                              no
+     Primary input added by user:                              no
+--------------------------------------------------------------------------------
+4. Conformal Constraint Designer clock domain crossing checks recommended:  0
+     Multiple clocks in the design:                            no
+--------------------------------------------------------------------------------
+5. Design ambiguity:                                                        0
+     Duplicate module definition:                              no
+     Black box due to undefined cells:                         no
+     Golden design has abnormal ratio of unreachable gates:    no
+     Ratio of golden unreachable gates:                        1%
+     Revised design has abnormal ratio of unreachable gates:   no
+     Ratio of revised unreachable gates:                       0%
+     All primary input bus ordering is consistent:             yes
+     All primary output bus ordering is consistent:            yes
+     DFF/DLAT not compared due to disabled clock port(s):        0
+     Always X compared point is detected:                      not checked
+--------------------------------------------------------------------------------
+6. Compare Results:                                                        PASS
+     Number of EQ compare points:                              2402
+     Number of NON-EQ compare points:                          0
+     Number of Aborted compare points:                         0
+     Number of Uncompared compare points :                     0
+================================================================================
+pass
+// Command: set_system_mode lec
+0
+// Command: write_compared_points noneq.compared_points.cmac_top.rtl.fv_map.tcl -class noneq -tclmode -replace
+0
+// Command: set lec_version_required "21.10100"
+21.10100
+// Command: if {$lec_version >= $lec_version_required} {
+//              analyze_nonequivalent -source_diagnosis
+//              report_nonequivalent_analysis > noneq.source_diag.cmac_top.rtl.fv_map.rpt
+//          }
+// Command: analyze_nonequivalent -source_diagnosis
+// Warning: Non-equivalent points do not exist.
+// Command: report_nonequivalent_analysis > noneq.source_diag.cmac_top.rtl.fv_map.rpt
+0
+// Command: report_test_vector -noneq > noneq.test_vector.cmac_top.rtl.fv_map.rpt
+0
+// Command: set_system_mode setup
+0
+// Command: write_verification_information
+// Verification information is written to rtl_fv_map_db.
+0
+// Command: report_verification_information
+// Generating reports on verification information at /vast/projects/radway/ese-5700-fall/xbk/project_2/ESE5700-NVDLA-CMAC/rtl_fv_map_db...
+LEC run scores:
+================================================================================
+Step                Score     Range          
+--------------------------------------------------------------------------------
+result_status       10        10             
+runtime             10        10             
+mapping             10        10             
+sequential_constant 10        10             
+sequential_merge    5         10             
+sequential_phase    10        10             
+datapath_analysis   10        10             
+combinational_loop  5         10             
+mismatch_detection  5         10             
+overall             75        90             
+================================================================================
+LEC results versus attributes:
+================================================================================
+Attribute           Total     Inconsistency  Combined Table                
+--------------------------------------------------------------------------------
+sequential_constant 1         0              sequential_constant.json      
+sequential_merge    279       279            sequential_merge.json         
+sequential_phase    1600      0              sequential_phase.json         
+================================================================================
+The tables can be viewed directly using web interface.
+// Done with reporting verification information.
+0
+// Command: report_implementation_information
+// Reporting implementation information...
+// Information summary:
+================================================================================
+        Information Category     Total      Used    Unused  Rejected     Abort
+--------------------------------------------------------------------------------
+   Sequential instance phase      1600         0      1600         0         0
+               Phase mapping         0         0         0         0         0
+         Sequential constant         0         0         0         0         0
+            Sequential merge       279       279         0         0         0
+      Sequential unreachable         7         3         4         0         0
+      Sequential duplication         0         0         0         0         0
+       Boundary optimization        64        64         0         0         0
+          Synthesis equation        36        36         0         0         0
+  Combinational loop breaker         0         0         0         0         0
+================================================================================
+0
+// Command: set_system_mode lec
+0
+// Command: puts "No of compare points = [get_compare_points -count]"
+// Command: get_compare_points -count
+No of compare points = 2402
+// Command: puts "No of diff points    = [get_compare_points -NONequivalent -count]"
+// Command: get_compare_points -NONequivalent -count
+No of diff points    = 0
+// Command: puts "No of abort points   = [get_compare_points -abort -count]"
+// Command: get_compare_points -abort -count
+No of abort points   = 0
+// Command: puts "No of unknown points = [get_compare_points -unknown -count]"
+// Command: get_compare_points -unknown -count
+No of unknown points = 0
+// Command: if {[get_compare_points -count] == 0} {
+//              puts "---------------------------------"
+//              puts "ERROR: No compare points detected"
+//              puts "---------------------------------"
+//          }
+// Command: get_compare_points -count
+// Command: if {[get_compare_points -NONequivalent -count] > 0} {
+//              puts "------------------------------------"
+//              puts "ERROR: Different Key Points detected"
+//              puts "------------------------------------"
+//          }
+// Command: get_compare_points -NONequivalent -count
+// Command: if {[get_compare_points -abort -count] > 0} {
+//              puts "-----------------------------"
+//              puts "ERROR: Abort Points detected "
+//              puts "-----------------------------"
+//          }
+// Command: get_compare_points -abort -count
+// Command: if {[get_compare_points -unknown -count] > 0} {
+//              puts "----------------------------------"
+//              puts "ERROR: Unknown Key Points detected"
+//              puts "----------------------------------"
+//          }
+// Command: get_compare_points -unknown -count
+// Command: analyze_results -logfiles $logfile
+// Analyzing logfile 'out/reports/lec.log'
+// Warning: Analyze results collects information from the log file but does not
+//          qualify the execution or completeness of the run.
+// Logfile Results
+================================================================================
+|                  Conformal Version |24.10-p100 
+|                        Root Module |cmac_top 
+|                           CPU Time |44 sec
+|                       Elapsed Time |105 sec
+|                             Memory |221.09 MB
+|              Power Grid Comparison |N/A 
+|               Power Intent Compare |N/A 
+|           Supply Power Consistency |N/A 
+|        Retention Power Consistency |N/A 
+|             Compare Power Crossing |N/A 
+|                     LEC Comparison |PASS 
+|                 Flatten Comparison |PASS 
+|            Hierarchical Comparison |PASS 
+|                      Logfile Lines |1576 
+|                       Logfile Name |lec.log 
+|              Logfile Modified Time |Wed Dec 23 10:52:30 2026 
+|         Implementation Information |fv/cmac_top, fv/cmac_top 
+|       Set Verification Information |/vast/projects/radway/ese-5700-fall/xbk/project_2/ESE5700-NVDLA-CMAC/fv_map_cmac_topsynv_db, /vast/projects/radway/ese-5700-fall/xbk/project_2/ESE5700-NVDLA-CMAC/rtl_fv_map_db 
+|      Read Verification Information |N/A 
+|                   Analysis Elapsed |0.1 sec
+|                    Runtime / #Gate |0.0 sec
+|Matched back-to-back isolation cell |N/A 
+|            Time-consuming commands | 1. analyze datapath: 75s(71.43%) (execute 2 time(s))
+|                                    | 2. compare: 14s(13.33%) (execute 2 time(s))
+|                                    | 3. set system mode: 7s(6.67%) (execute 6 time(s))
+================================================================================
+           
+// Usage Breakdown Summary
+================================================================================
+|Command                   |  Total Elapse Time|  Total CPU Time|    Peak Memory
+--------------------------------------------------------------------------------
+|read library              |                2 s|             0 s|      164.24 MB
+|read design -golden       |                0 s|             0 s|        0.00 MB
+|read design -revised      |                1 s|             0 s|      127.32 MB
+|write hier_compare dofile |                6 s|             2 s|      188.76 MB
+|run hier_compare          |               84 s|            37 s|      221.09 MB
+           
+// Critical Warnings
+================================================================================
+|Occurrence|Warning
+--------------------------------------------------------------------------------
+|8         |(RTL7.10c) Bit-wise operation with different data sizes
+================================================================================
+           
+           
+// Flatten Comparison Summary:
+--------------------------------------------------------------------------------
+// Flatten Compare #1
+               
+// Compare result: Equivalent
+// Compare commands:
+  1. compare (line: 296)
+--------------------------------------------------------------------------------
+               
+           
+// Hierarchical Comparison Information
+--------------------------------------------------------------------------------
+// Hierarchical Run #1
+             
+// Write Dofile Command          : write_hier_compare_dofile hier_tmp2.lec.do -verbose -noexact_pin_match -constraint -usage -replace -balanced_extraction -input_output_pin_equivalence -prepend_string "report_design_data; report_unmapped_points -summary; report_unmapped_points -notmapped; analyze_datapath -module -verbose; eval analyze_datapath $DATAPATH_SOLVER_OPTION -verbose" (line: 777)
+  # module pair(s) are written for hierarchical comparison: 1
+// Run Hier_compare Command      : run_hier_compare hier_tmp2.lec.do -dynamic_hierarchy (line: 906)
+// Hierarchical Compare Result   : Equivalent
+// Smart instance selection      : Disable
+           
+// Hierarchical Comparison Statistics
+================================================================================
+|     Modules|       Total|         Max|         Min|         Avg
+--------------------------------------------------------------------------------
+|           1|          84|          84|          84|          84
+================================================================================
+  Modules: Total number of modules.
+  Total: Sum of all module runtimes(sec).
+  Max: Runtime of module with longest runtime.
+  Min: Runtime of module with shortest runtime.
+  Avg: Average runtime of all modules.
+           
+// Bottleneck Modules: 
+// Note: Report skipped due to brief overall runtime
+ 
+// Smart LEC Parallel Hierarchical Comparison Analysis
+// Note: Analysis is skipped due to brief overall runtime
+--------------------------------------------------------------------------------
+               
+// Resource usages of analysis: Cpu=0.14s Mem=156MB
+0
+// Command: vpxmode
+// Command: exit -f
