@@ -17,6 +17,24 @@ foreach line [split [read [open $RTL_FILELIST]] "\n"] {
   set line [string trim $line]
   if {$line ne "" && ![string match "//*" $line]} { lappend rtl_files $line }
 }
+# Optimization switches
+set RETIME none
+set CG 0
+
+if {[info exists ::env(SYN_RETIME)]} {
+    set RETIME $::env(SYN_RETIME)
+}
+
+if {[info exists ::env(SYN_CG)]} {
+    set CG $::env(SYN_CG)
+}
+
+# Clock gating
+if {$CG} {
+    set_db lp_insert_clock_gating true
+}
+
+puts "SYN-INFO RETIME=$RETIME CG=$CG"
 set_db hdl_language sv
 read_hdl -define SYNTHESIS $rtl_files
 elaborate $DESIGN

@@ -689,29 +689,29 @@ always @(posedge nvdla_core_clk) begin
        // VCS coverage on
        end
 end
-assign    in_dat_pvld = in_rt_dat_pvld_d2;
-assign    in_dat_mask = in_rt_dat_mask_d2;
-assign    in_dat_pd   = in_rt_dat_pd_d2;
-assign    in_wt_pvld = in_rt_wt_pvld_d2;
-assign    in_wt_mask = in_rt_wt_mask_d2;
-assign    in_wt_sel = in_rt_wt_sel_d2;
+assign    in_dat_pvld = in_rt_dat_pvld_d0;
+assign    in_dat_mask = in_rt_dat_mask_d0;
+assign    in_dat_pd   = in_rt_dat_pd_d0;
+assign    in_wt_pvld = in_rt_wt_pvld_d0;
+assign    in_wt_mask = in_rt_wt_mask_d0;
+assign    in_wt_sel = in_rt_wt_sel_d0;
 
-assign in_dat_data0 = in_rt_dat_data0_d2; 
-assign in_dat_data1 = in_rt_dat_data1_d2; 
-assign in_dat_data2 = in_rt_dat_data2_d2; 
-assign in_dat_data3 = in_rt_dat_data3_d2; 
-assign in_dat_data4 = in_rt_dat_data4_d2; 
-assign in_dat_data5 = in_rt_dat_data5_d2; 
-assign in_dat_data6 = in_rt_dat_data6_d2; 
-assign in_dat_data7 = in_rt_dat_data7_d2; 
-assign in_wt_data0 = in_rt_wt_data0_d2;
-assign in_wt_data1 = in_rt_wt_data1_d2;
-assign in_wt_data2 = in_rt_wt_data2_d2;
-assign in_wt_data3 = in_rt_wt_data3_d2;
-assign in_wt_data4 = in_rt_wt_data4_d2;
-assign in_wt_data5 = in_rt_wt_data5_d2;
-assign in_wt_data6 = in_rt_wt_data6_d2;
-assign in_wt_data7 = in_rt_wt_data7_d2;
+assign in_dat_data0 = in_rt_dat_data0_d0; 
+assign in_dat_data1 = in_rt_dat_data1_d0; 
+assign in_dat_data2 = in_rt_dat_data2_d0; 
+assign in_dat_data3 = in_rt_dat_data3_d0; 
+assign in_dat_data4 = in_rt_dat_data4_d0; 
+assign in_dat_data5 = in_rt_dat_data5_d0; 
+assign in_dat_data6 = in_rt_dat_data6_d0; 
+assign in_dat_data7 = in_rt_dat_data7_d0; 
+assign in_wt_data0 = in_rt_wt_data0_d0;
+assign in_wt_data1 = in_rt_wt_data1_d0;
+assign in_wt_data2 = in_rt_wt_data2_d0;
+assign in_wt_data3 = in_rt_wt_data3_d0;
+assign in_wt_data4 = in_rt_wt_data4_d0;
+assign in_wt_data5 = in_rt_wt_data5_d0;
+assign in_wt_data6 = in_rt_wt_data6_d0;
+assign in_wt_data7 = in_rt_wt_data7_d0;
 assign in_dat_stripe_st = in_dat_pd[5];
 assign in_dat_stripe_end = in_dat_pd[6]; 
 endmodule

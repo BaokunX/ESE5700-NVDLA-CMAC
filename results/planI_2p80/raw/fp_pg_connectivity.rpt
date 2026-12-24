@@ -1,0 +1,48 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Wed Dec 23 17:48:46 2026
+
+Design Name: cmac_top
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (222.8000, 220.2100)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 8 pthreads
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[54] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[46] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST80/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST79/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST78/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST77/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[38] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST76/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[22] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST75/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[14] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST74/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[6] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[62] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[61] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[53] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[45] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[37] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[30] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin RN of net VDD has not been placed. Please make sure instance u_core_u_active_dat_actv_data_reg0_reg[29] is placed and rerun verifyConnectivity.
+**WARN: (IMPVFC-96):	Instance pin SE of net VSS has not been placed. Please make sure instance u_core_u_rt_out_RC_CG_HIER_INST73/RC_CGIC_INST is placed and rerun verifyConnectivity.
+**WARN: (EMS-27):	Message (IMPVFC-96) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+**WARN: (EMS-27):	Message (IMPVFC-96) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Wed Dec 23 17:48:46 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+

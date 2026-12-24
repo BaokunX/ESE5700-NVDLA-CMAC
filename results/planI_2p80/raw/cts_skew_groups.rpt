@@ -1,0 +1,161 @@
+Updating ideal nets and annotations...
+Clock tree spec update: Ideal nets, transition and delay annotations were updated to match active timing constraints.
+Updating ideal nets and annotations done. (took cpu=0:00:00.0 real=0:00:00.0)
+No differences between SDC and CTS ideal net status found.
+Clock tree timing engine global stage delay update for dc_tt:both.early...
+Clock tree timing engine global stage delay update for dc_tt:both.early done. (took cpu=0:00:00.1 real=0:00:00.0)
+Clock tree timing engine global stage delay update for dc_tt:both.late...
+Clock tree timing engine global stage delay update for dc_tt:both.late done. (took cpu=0:00:00.0 real=0:00:00.0)
+
+Skew Group Structure:
+=====================
+
+-----------------------------------------------------------------
+Skew Group    Sources    Constrained Sinks    Unconstrained Sinks
+-----------------------------------------------------------------
+clk/func         1             1790                    0
+-----------------------------------------------------------------
+
+Skew Group Summary:
+===================
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Timing Corner       Skew Group    ID Target    Min ID    Max ID    Avg ID    Std.Dev. ID    Skew Target Type    Skew Target    Skew     Skew window occupancy
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+dc_tt:both.early    clk/func          -        0.327     0.376     0.364        0.007       ignored                  -         0.049              -
+dc_tt:both.late     clk/func      none         0.328     0.377     0.364        0.007       explicit             0.050         0.049    100% {0.328, 0.377}
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+* - indicates that target was not met.
+
+Skew Group Min/Max path pins:
+=============================
+
+----------------------------------------------------------------------
+Timing Corner       Skew Group    Min ID    PathID    Max ID    PathID
+----------------------------------------------------------------------
+dc_tt:both.early    clk/func      0.327       1       0.376       2
+-    min u_core_u_active_wt3_actv_pvld_reg[0]/CK
+-    max u_core_u_mac_0_sum_hi_d2_reg[17]/CK
+dc_tt:both.late     clk/func      0.328       3       0.377       4
+-    min u_core_u_active_wt3_actv_pvld_reg[0]/CK
+-    max u_core_u_mac_0_sum_hi_d2_reg[17]/CK
+----------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.early, min clock_path:
+==========================================================
+
+PathID    : 1
+Path type : skew group clk/func (path 1 of 1)
+Start     : clk
+End       : u_core_u_active_wt3_actv_pvld_reg[0]/CK
+Delay     : 0.327
+
+-----------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.036  (0.000,0.095)    -           12    
+CTS_ccl_a_buf_00022/A
+-     CLKBUFX16  rise   0.001   0.001   0.005  -      (18.900,45.125)   63.930   -       
+CTS_ccl_a_buf_00022/Y
+-     CLKBUFX16  rise   0.099   0.100   0.069  0.036  (18.425,45.350)    0.700     28    
+CTS_ccl_a_buf_00019/A
+-     CLKBUFX6   rise   0.001   0.101   0.069  -      (54.100,91.105)   81.430   -       
+CTS_ccl_a_buf_00019/Y
+-     CLKBUFX6   rise   0.113   0.214   0.058  0.012  (53.550,91.095)    0.560      2    
+CTS_ccl_a_buf_00001/A
+-     CLKBUFX6   rise   0.000   0.214   0.058  -      (51.700,91.105)    1.860   -       
+CTS_ccl_a_buf_00001/Y
+-     CLKBUFX6   rise   0.112   0.327   0.066  0.015  (51.150,91.095)    0.560     18    
+u_core_u_active_wt3_actv_pvld_reg[0]/CK
+-     DFFRX1     rise   0.000   0.327   0.066  -      (50.900,87.875)    3.470   -       
+-----------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.early, max clock_path:
+==========================================================
+
+PathID    : 2
+Path type : skew group clk/func (path 1 of 1)
+Start     : clk
+End       : u_core_u_mac_0_sum_hi_d2_reg[16]/CK
+Delay     : 0.376
+
+--------------------------------------------------------------------------------------------------
+Name  Lib cell     Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                          (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -------------------------------------------------------------------------------
+clk
+-     -            rise   -       0.000   0.004  0.036  (0.000,0.095)     -           12    
+CTS_ccl_a_buf_00022/A
+-     CLKBUFX16    rise   0.001   0.001   0.005  -      (18.900,45.125)    63.930   -       
+CTS_ccl_a_buf_00022/Y
+-     CLKBUFX16    rise   0.099   0.100   0.069  0.036  (18.425,45.350)     0.700     28    
+u_core_u_mac_0_RC_CG_HIER_INST69/RC_CGIC_INST/CK
+-     TLATNTSCAX6  rise   0.001   0.101   0.069  -      (143.700,39.615)  131.010   -       
+u_core_u_mac_0_RC_CG_HIER_INST69/RC_CGIC_INST/ECK
+-     TLATNTSCAX6  rise   0.274   0.376   0.093  0.019  (147.740,39.800)    4.225     36    
+u_core_u_mac_0_sum_hi_d2_reg[16]/CK
+-     DFFHQX1      rise   0.000   0.376   0.093  -      (140.875,29.990)   16.675   -       
+--------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.late, min clock_path:
+=========================================================
+
+PathID    : 3
+Path type : skew group clk/func (path 1 of 1)
+Start     : clk
+End       : u_core_u_active_wt3_actv_pvld_reg[0]/CK
+Delay     : 0.328
+
+-----------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.036  (0.000,0.095)    -           12    
+CTS_ccl_a_buf_00022/A
+-     CLKBUFX16  rise   0.001   0.001   0.005  -      (18.900,45.125)   63.930   -       
+CTS_ccl_a_buf_00022/Y
+-     CLKBUFX16  rise   0.100   0.101   0.069  0.036  (18.425,45.350)    0.700     28    
+CTS_ccl_a_buf_00019/A
+-     CLKBUFX6   rise   0.001   0.101   0.069  -      (54.100,91.105)   81.430   -       
+CTS_ccl_a_buf_00019/Y
+-     CLKBUFX6   rise   0.113   0.215   0.058  0.012  (53.550,91.095)    0.560      2    
+CTS_ccl_a_buf_00001/A
+-     CLKBUFX6   rise   0.000   0.215   0.058  -      (51.700,91.105)    1.860   -       
+CTS_ccl_a_buf_00001/Y
+-     CLKBUFX6   rise   0.113   0.328   0.067  0.015  (51.150,91.095)    0.560     18    
+u_core_u_active_wt3_actv_pvld_reg[0]/CK
+-     DFFRX1     rise   0.000   0.328   0.067  -      (50.900,87.875)    3.470   -       
+-----------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.late, max clock_path:
+=========================================================
+
+PathID    : 4
+Path type : skew group clk/func (path 1 of 1)
+Start     : clk
+End       : u_core_u_mac_0_sum_hi_d2_reg[16]/CK
+Delay     : 0.377
+
+--------------------------------------------------------------------------------------------------
+Name  Lib cell     Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                          (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -------------------------------------------------------------------------------
+clk
+-     -            rise   -       0.000   0.004  0.036  (0.000,0.095)     -           12    
+CTS_ccl_a_buf_00022/A
+-     CLKBUFX16    rise   0.001   0.001   0.005  -      (18.900,45.125)    63.930   -       
+CTS_ccl_a_buf_00022/Y
+-     CLKBUFX16    rise   0.100   0.101   0.069  0.036  (18.425,45.350)     0.700     28    
+u_core_u_mac_0_RC_CG_HIER_INST69/RC_CGIC_INST/CK
+-     TLATNTSCAX6  rise   0.001   0.102   0.069  -      (143.700,39.615)  131.010   -       
+u_core_u_mac_0_RC_CG_HIER_INST69/RC_CGIC_INST/ECK
+-     TLATNTSCAX6  rise   0.275   0.376   0.094  0.019  (147.740,39.800)    4.225     36    
+u_core_u_mac_0_sum_hi_d2_reg[16]/CK
+-     DFFHQX1      rise   0.000   0.377   0.094  -      (140.875,29.990)   16.675   -       
+--------------------------------------------------------------------------------------------------
+
+

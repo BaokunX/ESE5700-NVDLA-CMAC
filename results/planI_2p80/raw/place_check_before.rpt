@@ -1,0 +1,7 @@
+Begin checking placement ... (start mem=5031.8M, init mem=5031.8M)
+Overlapping with other instance:	533
+*info: Placed = 10800         
+*info: Unplaced = 0           
+Placement Density:76.33%(30971/40574)
+Placement Density (including fixed std cells):76.33%(30971/40574)
+Finished checkPlace (total: cpu=0:00:00.1, real=0:00:00.0; vio checks: cpu=0:00:00.1, real=0:00:00.0; mem=4999.8M)

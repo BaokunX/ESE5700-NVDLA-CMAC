@@ -5,7 +5,7 @@
 # multicycle paths, case analysis or other exceptions. The official sign-off
 # (handout 3.3) times your design with this file and your CLK_PERIOD.
 
-set CLK_PERIOD 5.20   ;# ns. Baseline target.
+set CLK_PERIOD 2.80
 
 create_clock -name clk -period $CLK_PERIOD [get_ports clk]
 
