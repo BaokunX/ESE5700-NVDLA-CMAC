@@ -1,0 +1,8 @@
+python3 tools/fom.py --tclk 2.90 --area 40574.196 --power 3.37337615
+T_clk                2.900 ns   (345 MHz)
+throughput            11.0 GMAC/s
+area                 40574 um^2
+power                3.373 mW
+E per cycle          9.783 pJ
+E per MAC           0.3057 pJ
+FOM                35971.7 um^2*pJ*ns

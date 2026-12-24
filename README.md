@@ -1,5 +1,5 @@
 # ESE 5700 Project 2 — NVDLA CMAC
-Current implementation: [Plan I at 2.80 ns](results/planI_2p80/README.md). Earlier baseline results are preserved below.
+Current implementation: [Plan I at 2.90 ns](results/planI_2p90/README.md). Earlier baseline results are preserved below.
 
 University of Pennsylvania · Digital Integrated Circuits and VLSI Fundamentals · Fall 2026
 

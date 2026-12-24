@@ -1,0 +1,1 @@
+Physical reports reused from PlanI_2p8_signoff: DEF, GDS, routed Verilog and SPEF byte-identical. STA and both GLS runs regenerated at 2.90 ns.
