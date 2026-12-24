@@ -1,0 +1,3 @@
+Add inst ECO_RST_PD (BUFX8) to drive load u_core_u_rt_out_out_rt_pd_d1_reg[0]/RN u_core_u_rt_out_out_rt_pd_d1_reg[1]/RN u_core_u_rt_out_out_rt_pd_d1_reg[2]/RN u_core_u_rt_out_out_rt_pd_d1_reg[3]/RN u_core_u_rt_out_out_rt_pd_d1_reg[4]/RN u_core_u_rt_out_out_rt_pd_d1_reg[5]/RN u_core_u_rt_out_out_rt_pd_d1_reg[6]/RN u_core_u_rt_out_out_rt_pd_d1_reg[7]/RN u_core_u_rt_out_out_rt_pd_d1_reg[8]/RN 
+AFTER FE_OFN2_rstn 28
+AFTER ECO_RST_PD_N 10
