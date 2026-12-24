@@ -1,0 +1,22 @@
+ERROR     IMPSP-9099           2  Scan chains exist in this design but are...
+**ERROR: (IMPSP-9099):	Scan chains exist in this design but are not defined for 37.12% flops. Placement and timing QoR can be severely impacted in this case!
+|   max_fanout   |      1 (1)       |     -9     |      2 (2)       |
+|   max_fanout   |     12 (12)      |    -169    |     13 (13)      |
+|   max_fanout   |      5 (5)       |    -12     |     22 (22)      |
+|   max_fanout   |      5 (5)       |    -12     |      6 (6)       |
+|   max_fanout   |      6 (6)       |    -25     |     23 (23)      |
+PNR-KNOBS stages={floorplan place cts route} util=0.95 ar=1.0 pins=lr margin=10 ring=2 stripe_w=1.0 stripe_pitch=40 skew=0.050 clk_tran=0.100 tag=baseline52
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total wire length = 152173 um.
+#Total wire length = 152197 um.
+#Total wire length = 152220 um.
+#Total wire length = 154618 um.
+#Total wire length = 165365 um.
+#Total wire length = 167140 um.
+#Total wire length = 167179 um.
+#Total wire length = 5585 um.
+#Total wire length = 5733 um.
+#Total wire length = 5845 um.
+#Total wire length = 5847 um.
+#Total wire length = 5850 um.

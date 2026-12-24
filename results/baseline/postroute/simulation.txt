@@ -1,0 +1,3 @@
+tb_cmac: 200 stripes, 3200 output beats expected, 3200 from DUT, 54502 nonzero MACs
+tb_cmac: DUT latency 9..9 cycles, input window 3200 cycles (13..3212)
+tb_cmac: PASS
