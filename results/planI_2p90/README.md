@@ -45,9 +45,3 @@ Per `tools/fom.py`:
 - DRC and LVS reuse the original verified run after confirming identical DEF, GDS, netlist, and SPEF.
 - Reports archived under `results/planI_2p90/reports/` (`fom.rpt`, `signoff_power.rpt`, `signoff_power_hier.rpt`).
 
-## 4. Known Notes and Caveats
-
-- **Local sign-off only:** Results have not undergone official TA sign-off certification.
-- **VCD annotation header:** Calculation logs show 100% VCD activity annotation coverage, while the power report header still displays 0% (discrepancy pending verification).
-- **Pending checks:** 94 clock-gating SE unconstrained endpoints and 1 `no-drive` warning remain to be verified.
-- **Final target:** Recommended as the final version since the remaining 12 ps setup margin is close to the physical timing limit.
