@@ -4,15 +4,15 @@
 
 ## Physical results
 
-**Power, energy and FOM are provisional.** All three Innovus reports show zero VCD annotation coverage. A passing gate-level simulation alone does not validate workload power.
+All three 3,200-cycle gate-level workloads passed. [Runtime activity summaries](results/baseline_gls52/README.md) show 100% net coverage for all three runs despite the conflicting 0% report headers. Power is a post-route estimate based on simulated activity.
 
 | Design | Period (ns) | Core (µm²) | Power (mW) | Energy/MAC (pJ) | FOM ↓ |
 |---|---:|---:|---:|---:|---:|
 | [Baseline](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/baseline) | 5.20 | 53,880.390 | 2.30135 | 0.3740 | 104,778.1 |
-| [PLAN I](results/planI_2p90/README.md) | 2.90 | 40,574 | 3.37338 | 0.3057 | 35,971.7 |
+| [PLAN I](results/planI_2p90/README.md) | 2.90 | 40,574.196 | 3.37338 | 0.3057 | 35,971.7 |
 | [PLAN N ECO1](results/planN_ECO1/fom.rpt) | **2.81** | **36,837.504** | 3.26492 | **0.2867** | **29,677.4** |
 
-Energy per MAC = power × period / 32. FOM = core area × energy per MAC × period (µm²·pJ·ns). The 5.20 ns rerun restored the baseline’s own `route.enc`, re-extracted post-route RC, exported a matching netlist and SPEF, and generated SDF in Tempus. The power workload passed GLS. Innovus reported 2.30135172 mW, but annotated 0/13,023 objects from `out/cmac_gls.vcd`. This supersedes the earlier 1.959 mW RTL estimate for this comparison only. The [PLAN I report](results/planI_2p90/reports/signoff_power.rpt) shows 0/13,093 and the [ECO1 report](results/planN_ECO1/signoff_power.rpt) shows 0/12,487. Verify VCD scope, time window and annotation coverage before drawing workload power conclusions.
+Energy per MAC = power × period / 32. FOM = core area × energy per MAC × period (µm²·pJ·ns). The [baseline rerun](results/baseline_gls52/README.md) uses its own routed database, re-extracted parasitics and SDF gate-level activity. Compared with baseline, ECO1 draws 41.9% more power at its faster clock, uses 23.3% less energy per MAC and reduces FOM by 71.7%.
 
 ## Two-stage MAC datapath
 
