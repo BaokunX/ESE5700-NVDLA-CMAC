@@ -1,5 +1,54 @@
 # ESE 5700 Project 2 — NVDLA CMAC
-Current implementation: [Plan I at 2.90 ns](results/planI_2p90/README.md). Earlier baseline results are preserved below.
+
+**[PLAN N ECO1](results/planN_ECO1)** runs at 2.810 ns (355.87 MHz) with a six-cycle input-to-output latency. The four cells sustain a peak of 32 signed INT8 MACs per cycle, or 11.39 GMAC/s. Compared with [PLAN I](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/PLAN-I), core area fell by 9.2% and FOM fell by 17.5%.
+
+## Physical results
+
+| Design | Period (ns) | Core (µm²) | Power (mW) | Energy/MAC (pJ) | FOM ↓ |
+|---|---:|---:|---:|---:|---:|
+| [Baseline](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/baseline) | 5.20 | 53,880 | 1.959 | 0.3184 | 89,198 |
+| [PLAN I](results/planI_2p90/README.md) | 2.90 | 40,574 | 3.37338 | 0.3057 | 35,971.7 |
+| [PLAN N ECO1](results/planN_ECO1/fom.rpt) | **2.81** | **36,837.504** | 3.26492 | **0.2867** | **29,677.4** |
+
+Energy per MAC = power × period / 32. FOM = core area × energy per MAC × period (µm²·pJ·ns). The table uses archived scores before display rounding. The baseline used RTL VCD with about 2.14% annotation coverage, so its power-derived metrics are indicative only. Both optimized runs used gate-level activity. For ECO1, the power workload passed and [Innovus](results/planN_ECO1/signoff_power.rpt) used the repaired database through [power_eco.tcl](power_eco.tcl).
+
+## Two-stage MAC datapath
+
+Each [MAC cell](rtl/nvdla/NV_NVDLA_CMAC_CORE_mac.v) accepts eight activation/weight pairs. Lane validity and nonzero masks suppress inactive contributions.
+
+1. **Multiply and register.** Eight signed products enter 18-bit product registers. This boundary separates multiplication from the reduction tree.
+2. **Reduce and register.** Sign-extend to 19 bits. Six 3:2 compressors reduce the operand count from 8 → 6 → 4 → 3 → 2. Each compressor produces a sum and a shifted carry. Only the last two operands require a carry-propagating addition. The 19-bit output accommodates the largest positive dot product, 8 × (−128) × (−128) = 131,072.
+
+Combining reduction and final addition removes an intermediate register bank at the cost of a longer second stage. The [core](rtl/nvdla/NV_NVDLA_CMAC_core.v) selects `in_dat_pd_d1` for output metadata, aligned with the MAC's second valid register. The two stages describe the arithmetic block. GLS measured six cycles across the complete DUT.
+
+## Useful skew and timing closure
+
+The CTS script identifies 524 retimed first-stage registers and sets the CCOpt insertion delay at their CK pins. A negative target asks CTS to deliver the clock later at that sink. This gives the incoming multiply path more setup time while reducing its hold margin and the next stage's setup budget. The table lists requested offsets in ps. Actual clock arrivals depend on the routed tree.
+
+Trials 1–5 swept a common target. Trial 6 kept −150 ps on 523 sinks and assigned −210 ps to `u_core_u_mac_1/retime_s1_45_reg`. Trial 7 added a −180 ps group. Trials 8–10 tested further implementations. The links include each script and STA summary. Equal target values alone do not establish identical physical runs.
+
+| Run | Period (ns) | Default (ps) | Local (ps) | Setup WNS (ps) | Hold WNS (ps) |
+|---|---:|---:|---:|---:|---:|
+| [Skew1](results/planN_ECO1/Skew1) | 2.80 | -100 | — | -36 | +61 |
+| [Skew2](results/planN_ECO1/Skew2) | 2.80 | -100 | — | -29 | +50 |
+| [Skew3](results/planN_ECO1/Skew3) | 2.80 | -150 | — | -41 | +65 |
+| [Skew4](results/planN_ECO1/Skew4) | 2.80 | -200 | — | -81 | +32 |
+| [Skew5](results/planN_ECO1/Skew5) | 2.80 | -125 | — | -56 | +79 |
+| [Skew6](results/planN_ECO1/Skew6) | 2.80 | -150 | -210 | -7 | +39 |
+| [Skew7](results/planN_ECO1/Skew7) | 2.80 | -150 | −210 and −180 | -8 | +76 |
+| [Skew8](results/planN_ECO1/Skew8) | 2.80 | -150 | -210 | -51 | -35 |
+| [Skew9](results/planN_ECO1/Skew9) | 2.80 | -150 | -190 | +24 | -37 |
+| [Skew10](results/planN_ECO1/Skew10) | 2.80 | -150 | -190 | -89 | +44 |
+| [ECO1](results/planN_ECO1/sta_metrics.txt) | **2.81** | −150 | −210 | **+3** | **+41** |
+
+Skew9 met setup but missed hold by 37 ps. Skew6 had the smallest setup deficit among runs with positive hold slack. Restoring that layout and relaxing the period by 10 ps covered the 7 ps deficit. After the physical repair and fresh extraction, setup and hold TNS were both zero, with no transition, capacitance or fanout violations.
+
+## Final DRC repair
+
+1. Restore the Skew6 routed checkpoint at 2.80 ns, then apply the 2.81 ns SDC and propagated clocks in [eco.tcl](eco.tcl).
+2. Replace the M5–M6 via at (31.9, 139.175) µm with `editChangeVia -from M6_M5_2x1_HV_W -to M6_M5_2x1_HV_E -at {31.9 139.175}`. This keeps the via location fixed and changes the asymmetric enclosure orientation.
+3. Compare sorted routing entries within the DEF NETS section. The changed Metal5 entry retained its endpoints and changed only the via master. Restricting the comparison to signal nets excluded unrelated power-stripe ordering differences.
+4. Recheck geometry, connectivity and antenna rules, re-extract RC, then export updated DEF, GDS and netlists. [Final checks](results/planN_ECO1/checks.txt) show zero Pegasus DRC results, LVS MATCH, and passing timing and power-workload gate simulations.
 
 University of Pennsylvania · Digital Integrated Circuits and VLSI Fundamentals · Fall 2026
 
