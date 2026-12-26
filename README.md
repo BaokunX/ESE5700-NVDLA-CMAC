@@ -2,7 +2,18 @@
 
 **[PLAN N ECO1](results/planN_ECO1)** runs at 2.810 ns (355.87 MHz) with a six-cycle input-to-output latency. The four cells sustain a peak of 32 signed INT8 MACs per cycle, or 11.39 GMAC/s. Compared with [PLAN I](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/PLAN-I), core area fell by 9.2% and estimated FOM fell by 17.5%.
 
+## Synthesis results
+
+| Design | Period (ns) | Cell area (µm²) | Power (mW) | Energy/MAC (pJ) | FOM ↓ |
+|---|---:|---:|---:|---:|---:|
+| Baseline | 5.20 | 51,171.066 | 4.28745 | 0.696711 | 264,839.2 |
+| PLAN N | 3.20 | 36,818.010 | 4.95652 | 0.495652 | **83,423.6** |
+
+[Genus reports and FOM calculation](results/planN_syn_3p2/README.md) use 70% utilization to estimate core area. PLAN N reduced synthesis FOM by 68.50% against the archived 5.20 ns baseline.
+
 ## Physical results
+
+[Physical implementation report](results/planN_ECO1/README.md) · Routed area, signoff timing and FOM comparison
 
 All three 3,200-cycle gate-level workloads passed. [Runtime activity summaries](results/baseline_gls52/README.md) show 100% net coverage for all three runs despite the conflicting 0% report headers. Power is a post-route estimate based on simulated activity.
 
