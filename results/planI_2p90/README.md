@@ -10,11 +10,11 @@ This directory archives the local sign-off reports and PPA summary for the **2.9
 | Frequency (MHz) | 192.31 | 243.90 | **344.83** | +79.31% | +41.38% |
 | Throughput (GMAC/s) | 6.15 | 7.80 | **11.03** | +79.35% | +41.41% |
 | Core Area (um^2) | 53,880 | 36,557 | **40,574** | -24.70% | +10.99% |
-| Power (mW) | 1.959 | 2.169 | **3.373** | +72.19% | +55.53% |
-| Energy/MAC (pJ) | 0.3184 | 0.2780 | **0.3057** | -4.00% | +9.97% |
-| FOM (lower is better) | 89,198 | 41,660 | **35,972** | -59.67% | -13.65% |
+| Power (mW) | 2.30135 | 2.169 | **3.373** | +46.58% | +55.53% |
+| Energy/MAC (pJ) | 0.3740 | 0.2780 | **0.3057** | -18.25% | +9.97% |
+| FOM (lower is better) | 104,778.1 | 41,660 | **35,972** | -65.67% | -13.65% |
 
-> **Note:** Baseline power used RTL VCD (~2.14% activity annotation coverage), whereas the 2.90 ns version uses gate-level VCD. Power, Energy/MAC, and FOM comparisons against Baseline are for reference only; area and frequency are directly comparable.
+> The [5.20 ns baseline rerun](../baseline_gls52/README.md) uses gate-level VCD. Runtime logs confirm full annotation for both designs.
 
 ## 2. Power Breakdown and FOM
 
