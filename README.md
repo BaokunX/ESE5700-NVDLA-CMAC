@@ -1,16 +1,18 @@
 # ESE 5700 Project 2 — NVDLA CMAC
 
-**[PLAN N ECO1](results/planN_ECO1)** runs at 2.810 ns (355.87 MHz) with a six-cycle input-to-output latency. The four cells sustain a peak of 32 signed INT8 MACs per cycle, or 11.39 GMAC/s. Compared with [PLAN I](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/PLAN-I), core area fell by 9.2% and FOM fell by 17.5%.
+**[PLAN N ECO1](results/planN_ECO1)** runs at 2.810 ns (355.87 MHz) with a six-cycle input-to-output latency. The four cells sustain a peak of 32 signed INT8 MACs per cycle, or 11.39 GMAC/s. Compared with [PLAN I](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/PLAN-I), core area fell by 9.2% and estimated FOM fell by 17.5%.
 
 ## Physical results
 
+**Power, energy and FOM are provisional.** All three Innovus reports show zero VCD annotation coverage. A passing gate-level simulation alone does not validate workload power.
+
 | Design | Period (ns) | Core (µm²) | Power (mW) | Energy/MAC (pJ) | FOM ↓ |
 |---|---:|---:|---:|---:|---:|
-| [Baseline](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/baseline) | 5.20 | 53,880 | 1.959 | 0.3184 | 89,198 |
+| [Baseline](https://github.com/BaokunX/ESE5700-NVDLA-CMAC/tree/baseline) | 5.20 | 53,880.390 | 2.30135 | 0.3740 | 104,778.1 |
 | [PLAN I](results/planI_2p90/README.md) | 2.90 | 40,574 | 3.37338 | 0.3057 | 35,971.7 |
 | [PLAN N ECO1](results/planN_ECO1/fom.rpt) | **2.81** | **36,837.504** | 3.26492 | **0.2867** | **29,677.4** |
 
-Energy per MAC = power × period / 32. FOM = core area × energy per MAC × period (µm²·pJ·ns). The table uses archived scores before display rounding. The baseline used RTL VCD with about 2.14% annotation coverage, so its power-derived metrics are indicative only. Both optimized runs used gate-level activity. For ECO1, the power workload passed and [Innovus](results/planN_ECO1/signoff_power.rpt) used the repaired database through [power_eco.tcl](power_eco.tcl).
+Energy per MAC = power × period / 32. FOM = core area × energy per MAC × period (µm²·pJ·ns). The 5.20 ns rerun restored the baseline’s own `route.enc`, re-extracted post-route RC, exported a matching netlist and SPEF, and generated SDF in Tempus. The power workload passed GLS. Innovus reported 2.30135172 mW, but annotated 0/13,023 objects from `out/cmac_gls.vcd`. This supersedes the earlier 1.959 mW RTL estimate for this comparison only. The [PLAN I report](results/planI_2p90/reports/signoff_power.rpt) shows 0/13,093 and the [ECO1 report](results/planN_ECO1/signoff_power.rpt) shows 0/12,487. Verify VCD scope, time window and annotation coverage before drawing workload power conclusions.
 
 ## Two-stage MAC datapath
 
