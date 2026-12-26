@@ -208,12 +208,61 @@ if {[lsearch $STAGES cts] >= 0} {
   set_ccopt_property buffer_cells   {CLKBUFX2 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20}
   set_ccopt_property inverter_cells {CLKINVX2 CLKINVX3 CLKINVX4 CLKINVX6 CLKINVX8 CLKINVX12 CLKINVX16 CLKINVX20}
   set_ccopt_property use_inverters  auto
+set_ccopt_property override_minimum_skew_target true
   set_ccopt_property target_skew      $SKEW
   set_ccopt_property target_max_trans $CLK_TRAN
   create_ccopt_clock_tree_spec -file $RPT/ccopt_spec.tcl
+# ==================================================
+# Skew1: Delay MAC R1 clock arrival by 100 ps
+# ==================================================
+
+set R1_cells [get_cells -hierarchical *retime_s1_*reg*]
+
+set R1_count [sizeof_collection $R1_cells]
+
+puts "SKEW-INFO R1 cells = $R1_count"
+
+if {$R1_count != 524} {
+    error "Unexpected R1 register count"
+}
+
+set skew_count 0
+set local_count 0
+
+foreach_in_collection cell $R1_cells {
+
+    set name [get_object_name $cell]
+
+    set pin "${name}/CK"
+
+    set ck [get_pins $pin]
+
+    if {[sizeof_collection $ck] != 1} {
+        error "Clock pin not found: $pin"
+    }
+
+    if {$name eq "u_core_u_mac_1/retime_s1_45_reg"} {
+        set_ccopt_property insertion_delay -0.210 -pin $pin
+        puts "LOCAL-SKEW: $pin = -0.210 ns"
+        incr local_count
+    } else {
+        set_ccopt_property insertion_delay -0.150 -pin $pin
+    }
+
+    incr skew_count
+}
+
+puts "SKEW-INFO configured pins = $skew_count"
+puts "SKEW-INFO default = -0.150 ns"
+puts "SKEW-INFO local_count = $local_count"
+if {$local_count != 1} { error "Local skew target mismatch" }
+
+# ==================================================
   # place_opt_design leaves a PODv2 database, which needs clock_opt_design
   # (CTS + post-CTS setup optimization) instead of ccopt_design.
   clock_opt_design
+set_interactive_constraint_modes func
+set_propagated_clock [all_clocks]
 
   rpt cts_clock_trees {report_ccopt_clock_trees}
   rpt cts_skew_groups {report_ccopt_skew_groups}
@@ -251,10 +300,12 @@ if {[lsearch $STAGES route] >= 0} {
   setAnalysisMode -analysisType onChipVariation -cppr both
   setNanoRouteMode -routeWithTimingDriven true -routeWithSiDriven true \
                    -drouteFixAntenna true -routeInsertAntennaDiode true
+set_propagated_clock [all_clocks]
   routeDesign
   setExtractRCMode -engine postRoute
   set n0 [ninsts]
   optDesign -postRoute -setup -hold -outDir $RPT/opt_route
+report_timing -late -max_paths 10 -path_type full_clock > $RPT/route_full_clock.rpt
   set fh [open $RPT/route_opt.rpt w]
   puts $fh "instances added by post-route optimization: [expr {[ninsts] - $n0}]"
   close $fh

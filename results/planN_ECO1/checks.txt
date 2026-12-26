@@ -1,0 +1,4 @@
+../ECO1/drc.txt:         Total DRC Results                 : 0 (0)
+../ECO1/lvs.txt:#####  Run Result                    :   MATCH
+../ECO1/gls.txt:tb_cmac: PASS
+../ECO1/gp.txt:tb_cmac: PASS

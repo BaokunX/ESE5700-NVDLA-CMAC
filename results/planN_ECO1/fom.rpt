@@ -1,0 +1,7 @@
+T_clk                2.810 ns   (356 MHz)
+throughput            11.4 GMAC/s
+area                 36838 um^2
+power                3.265 mW
+E per cycle          9.174 pJ
+E per MAC           0.2867 pJ
+FOM                29677.4 um^2*pJ*ns

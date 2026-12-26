@@ -1,14 +1,33 @@
-# ESE 5700 Project 2 -- power of the routed design in Innovus.
-#   make power   (after make pnr and make gls_power)
-# The activity is out/cmac_gls.vcd: the power workload simulated on the
-# routed netlist with SDF; the design instance is tb_cmac/dut.
-# Complete the TODO section.
 source scripts/setup.tcl
+
 file mkdir $OUT/reports
+
+# Restore Skew6 physical design
 restoreDesign $OUT/db/final.enc.dat $DESIGN
 
-# ---- TODO(3.7): vector-based power analysis of the workload. Write the
-# totals to $OUT/reports/signoff_power.rpt and the breakdowns 3.7 asks for
-# to $OUT/reports/signoff_power_*.rpt.
+# Apply final 2.81 ns constraints
+set_interactive_constraint_modes [all_constraint_modes -active]
+source $SDC_FILE
+set_propagated_clock [all_clocks]
+
+# Signoff RC extraction
+setExtractRCMode -engine postRoute \
+    -effortLevel signoff \
+    -lefTechFileMap [file normalize $QRC_LAYERMAP]
+
+extractRC
+
+# Gate-level switching activity
+read_activity_file -format VCD \
+    -scope tb_cmac/dut \
+    -reset $OUT/cmac_gls.vcd
+
+# Total power
+report_power \
+    -outfile $OUT/reports/signoff_power.rpt
+
+# Hierarchical power breakdown
+report_power -hierarchy all \
+    -outfile $OUT/reports/signoff_power_hier.rpt
 
 exit

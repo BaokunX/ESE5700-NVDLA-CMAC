@@ -1,0 +1,10 @@
+clk_period 2.800
+setup_wns -0.0510
+setup_tns -0.1000
+setup_nvp 3
+hold_wns -0.0350
+hold_tns -0.0700
+hold_nvp 2
+max_tran_nvp 0
+max_cap_nvp 0
+max_fanout_nvp 0

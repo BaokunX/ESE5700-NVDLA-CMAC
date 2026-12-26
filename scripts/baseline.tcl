@@ -27,9 +27,9 @@ switch -- $RETIME {
 
 # Logic synthesis
 # Logic synthesis
-#set_db syn_generic_effort high
-#set_db syn_map_effort high
-#set_db syn_opt_effort high
+set_db syn_generic_effort high
+set_db syn_map_effort high
+set_db syn_opt_effort high
 
 syn_generic
 syn_map

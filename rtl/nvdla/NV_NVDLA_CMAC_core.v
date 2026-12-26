@@ -224,10 +224,10 @@ always @(posedge nvdla_core_clk) begin
 end
 
 wire [9-1:0] out_pd;
-assign out_pd = in_dat_pd_d2;
+assign out_pd = in_dat_pd_d1;
 
 wire out_pvld;
-assign out_pvld = in_dat_pvld_d2;
+assign out_pvld = in_dat_pvld_d1;
 
 //==========================================================
 // input retiming logic
