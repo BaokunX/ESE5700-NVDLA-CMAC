@@ -38,7 +38,14 @@ Combining reduction and final addition removes an intermediate register bank at 
 
 The CTS script identifies 524 retimed first-stage registers and sets the CCOpt insertion delay at their CK pins. A negative target asks CTS to deliver the clock later at that sink. This gives the incoming multiply path more setup time while reducing its hold margin and the next stage's setup budget. The table lists requested offsets in ps. Actual clock arrivals depend on the routed tree.
 
-Trials 1–5 swept a common target. Trial 6 set the CCOpt insertion delay target to −150 ps for 523 clock sinks. For the remaining sink, the CK pin of `u_core_u_mac_1/retime_s1_45_reg`, the target was −210 ps. Trial 7 added a −180 ps group. Trials 8–10 tested further implementations. The links include each script and STA summary. Equal target values alone do not establish identical physical runs.
+Trials 1–5 used a common target for all 524 first-stage registers. Trial 6 kept the same target for 523 registers and gave one register a separate target. The table below identifies that register and its clock pin.
+
+| Trial 6 register | Clock pin | CCOpt insertion delay target |
+|---|---|---:|
+| u\_core\_u\_mac\_1/retime\_s1\_45\_reg | CK | −210 ps |
+| Other 523 first-stage registers | CK | −150 ps |
+
+Trial 7 added a group with a −180 ps target. Trials 8–10 tested further implementations. Each run below links to its CTS script and STA summary. Runs with identical targets can produce different routed clock trees.
 
 | Run | Period (ns) | Default (ps) | Local (ps) | Setup WNS (ps) | Hold WNS (ps) |
 |---|---:|---:|---:|---:|---:|
